@@ -1,0 +1,14 @@
+<view class="permission-container">
+  <view class="permission-card">
+    <view class="lock-icon">🔐</view>
+    <text class="title">此区域仅供团队内部使用</text>
+    <text class="subtitle">您当前以游客身份浏览</text>
+    
+    <view class="tip-box">
+      <text class="tip">💡 想要访问团队功能？</text>
+      <text class="tip">请联系团队管理员获取团队口令</text>
+    </view>
+
+    <button class="btn-back" bindtap="goBack">返回首页</button>
+  </view>
+</view>

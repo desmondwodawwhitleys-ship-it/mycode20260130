@@ -1,0 +1,9 @@
+{
+  "name": "syncUsers",
+  "version": "1.0.0",
+  "description": "同步数据库中的用户数据和白名单",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

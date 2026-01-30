@@ -1,0 +1,76 @@
+<view class="container">
+  <!-- 个人信息 -->
+  <view class="profile-header">
+    <view class="avatar">
+      <text>{{userInfo.realName ? userInfo.realName[0] : '管'}}</text>
+    </view>
+    <view class="profile-info">
+      <view class="name">{{userInfo.realName || '管理员'}}</view>
+      <view class="position">{{userInfo.position || '管理岗'}}</view>
+    </view>
+  </view>
+
+  <!-- 统计数据 -->
+  <view class="stats-section">
+    <view class="section-title">统计数据</view>
+    
+    <view class="stats-grid">
+      <view class="stat-item">
+        <view class="stat-label">本月打分次数</view>
+        <view class="stat-value">{{monthGradesCount}}</view>
+      </view>
+      
+      <view class="stat-item">
+        <view class="stat-label">本周未填报人数</view>
+        <view class="stat-value">{{weekUnreportedCount}}</view>
+      </view>
+      
+      <view class="stat-item">
+        <view class="stat-label">员工总数</view>
+        <view class="stat-value">{{totalEmployees}}</view>
+      </view>
+      
+      <view class="stat-item">
+        <view class="stat-label">最近7天平均分</view>
+        <view class="stat-value">{{teamAverageScore}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="actions-section">
+    <view class="section-title">快捷操作</view>
+
+    <view class="action-grid">
+      <view class="action-item" bindtap="goToGrading">
+        <text class="action-icon">📝</text>
+        <text class="action-name">员工打分</text>
+      </view>
+
+      <view class="action-item" bindtap="goToDisplay">
+        <text class="action-icon">📊</text>
+        <text class="action-name">业绩展示</text>
+      </view>
+
+      <view class="action-item" bindtap="goToTaskConfig">
+        <text class="action-icon">⚙️</text>
+        <text class="action-name">任务配置</text>
+      </view>
+
+      <view class="action-item" bindtap="goToDebug">
+        <text class="action-icon">🔍</text>
+        <text class="action-name">调试得分</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section">
+    <view class="logout-btn" bindtap="logout">
+      <text class="logout-text">退出登录</text>
+    </view>
+  </view>
+
+  <!-- 底部导航 -->
+  <admin-tab-bar current="{{3}}"></admin-tab-bar>
+</view>

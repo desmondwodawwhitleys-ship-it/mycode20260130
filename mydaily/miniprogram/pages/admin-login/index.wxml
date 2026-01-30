@@ -1,0 +1,35 @@
+<view class="container">
+  <view class="header">
+    <text class="title">管理员登录</text>
+    <text class="subtitle">验证管理员身份以访问管理功能</text>
+  </view>
+
+  <view class="form">
+    <view class="form-item">
+      <text class="label">管理员密码</text>
+      <input
+        class="input"
+        type="password"
+        placeholder="请输入管理员密码"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+        focus
+      />
+    </view>
+
+    <button
+      class="submit-btn"
+      bindtap="handleLogin"
+      loading="{{isLoading}}"
+      disabled="{{isLoading}}"
+    >
+      {{isLoading ? '登录中...' : '登录'}}
+    </button>
+  </view>
+
+  <view class="tips">
+    <text class="tip-item">• 管理员密码：4321</text>
+    <text class="tip-item warning">• 请妥善保管管理员密码</text>
+    <text class="tip-item">• 登录后30分钟内无需重复验证</text>
+  </view>
+</view>

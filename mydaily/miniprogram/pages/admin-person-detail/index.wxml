@@ -1,0 +1,83 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">员工详情</text>
+  </view>
+
+  <!-- 员工信息卡片 -->
+  <view class="info-card">
+    <view class="info-row">
+      <text class="info-label">姓名</text>
+      <text class="info-value">{{employee.realName}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">岗位</text>
+      <text class="info-value">{{employee.position}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">权限</text>
+      <text class="info-value">{{roleLabels[employee.role]}}</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="action-btn edit-btn" bindtap="editEmployee">
+      <text class="btn-text">编辑</text>
+    </button>
+    <button class="action-btn delete-btn" bindtap="deleteEmployee">
+      <text class="btn-text">删除</text>
+    </button>
+  </view>
+
+  <!-- 编辑弹窗 -->
+  <view class="modal-overlay" wx:if="{{showEditModal}}" bindtap="closeModal">
+    <view class="modal" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">编辑员工</text>
+        <view class="modal-close" bindtap="closeModal">×</view>
+      </view>
+
+      <view class="modal-body">
+        <view class="form-group">
+          <text class="form-label">姓名</text>
+          <input
+            class="form-input"
+            placeholder="请输入员工姓名"
+            value="{{editForm.realName}}"
+            bindinput="onRealNameInput"
+          />
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">岗位</text>
+          <picker
+            class="form-picker"
+            range="{{positions}}"
+            value="{{positions.indexOf(editForm.position)}}"
+            bindchange="onPositionChange"
+          >
+            <text class="picker-text">{{editForm.position}}</text>
+          </picker>
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">权限</text>
+          <picker
+            class="form-picker"
+            range="{{roleLabels}}"
+            value="{{editForm.role}}"
+            bindchange="onRoleChange"
+          >
+            <text class="picker-text">{{roleLabels[editForm.role]}}</text>
+          </picker>
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <view class="btn btn-cancel" bindtap="closeModal">取消</view>
+        <view class="btn btn-confirm" bindtap="saveEmployee">保存</view>
+      </view>
+    </view>
+  </view>
+</view>

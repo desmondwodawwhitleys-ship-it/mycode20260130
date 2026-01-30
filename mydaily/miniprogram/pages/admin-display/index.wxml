@@ -1,0 +1,133 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{activeTab === 'employee' ? 'active' : ''}}"
+          bindtap="switchTab"
+          data-tab="employee">
+      员工排名
+    </view>
+    <view class="tab {{activeTab === 'product' ? 'active' : ''}}" 
+          bindtap="switchTab" 
+          data-tab="product">
+      产品第一
+    </view>
+    <view class="tab {{activeTab === 'team' ? 'active' : ''}}" 
+          bindtap="switchTab" 
+          data-tab="team">
+      团队完成
+    </view>
+  </view>
+
+  <!-- 员工排名 -->
+  <view class="content" wx:if="{{activeTab === 'employee'}}">
+    <!-- 时间筛选 -->
+    <view class="period-selector" wx:if="{{activeTab === 'employee'}}">
+      <view class="period-tab {{employeeRankingPeriod === 'week' ? 'active' : ''}}"
+            bindtap="changeEmployeeRankingPeriod"
+            data-period="week">
+        本周
+      </view>
+      <view class="period-tab {{employeeRankingPeriod === 'month' ? 'active' : ''}}"
+            bindtap="changeEmployeeRankingPeriod"
+            data-period="month">
+        本月
+      </view>
+      <view class="period-tab {{employeeRankingPeriod === 'quarter' ? 'active' : ''}}"
+            bindtap="changeEmployeeRankingPeriod"
+            data-period="quarter">
+        本季
+      </view>
+      <view class="period-tab week-query-tab {{weekQueryMode ? 'active' : ''}}"
+            bindtap="toggleWeekQuery">
+        周查询
+      </view>
+    </view>
+
+    <!-- 周选择器 -->
+    <view class="week-selector" wx:if="{{activeTab === 'employee' && weekQueryMode}}">
+      <view class="selector-title">本季度周选择</view>
+      <view class="week-list">
+        <view class="week-item {{selectedWeek === item.value ? 'active' : ''}}"
+              wx:for="{{weeks}}"
+              wx:key="value"
+              bindtap="selectWeek"
+              data-week="{{item.value}}">
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 排名列表 -->
+    <view class="ranking-list" wx:if="{{!weekQueryMode || showWeekRanking}}">
+      <view class="ranking-item"
+            wx:for="{{employeeRankings}}"
+            wx:key="_id"
+            wx:for-item="item"
+            wx:for-index="index"
+            bindtap="viewEmployeeDetails"
+            data-item="{{item}}"
+            data-week="{{weekQueryMode ? selectedWeek : ''}}">
+        <view class="rank {{index < 3 ? 'top' + (index + 1) : ''}}">{{index + 1}}</view>
+        <view class="employee-info">
+          <view class="name">{{item.realName}}</view>
+          <view class="position">{{item.position}}</view>
+        </view>
+        <view class="score">{{item.weeklyScore}}</view>
+        <view class="detail-icon">📋</view>
+      </view>
+      <!-- 未选择周提示 -->
+      <view class="no-selection" wx:if="{{weekQueryMode && !showWeekRanking}}">
+        请选择要查看的周数
+      </view>
+    </view>
+  </view>
+
+  <!-- 产品第一 -->
+  <view class="content" wx:if="{{activeTab === 'product'}}">
+    <view class="product-list">
+      <view class="product-item" wx:for="{{topProducts}}" wx:key="name">
+        <view class="product-icon">{{item.icon}}</view>
+        <view class="product-info">
+          <view class="product-name">{{item.name}}</view>
+          <view class="product-employee">第一名: {{item.topEmployee}}</view>
+          <view class="product-score">完成数: {{item.count}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 团队完成 -->
+  <view class="content" wx:if="{{activeTab === 'team'}}">
+    <view class="period-selector">
+      <view class="period-tab {{teamPeriod === 'week' ? 'active' : ''}}" 
+            bindtap="switchPeriod" 
+            data-period="week">
+        本周
+      </view>
+      <view class="period-tab {{teamPeriod === 'month' ? 'active' : ''}}" 
+            bindtap="switchPeriod" 
+            data-period="month">
+        本月
+      </view>
+      <view class="period-tab {{teamPeriod === 'quarter' ? 'active' : ''}}" 
+            bindtap="switchPeriod" 
+            data-period="quarter">
+        本季
+      </view>
+    </view>
+
+    <view class="team-progress-list">
+      <view class="progress-item" wx:for="{{teamProgress}}" wx:key="name">
+        <view class="progress-header">
+          <text class="indicator-name">{{item.name}}</text>
+          <text class="progress-value">{{item.progress}}</text>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{item.progressPercent}}%"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部导航 -->
+  <admin-tab-bar current="{{2}}"></admin-tab-bar>
+</view>

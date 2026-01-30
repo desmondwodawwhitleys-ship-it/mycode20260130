@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "员工打分",
+  "usingComponents": {
+    "admin-tab-bar": "/components/admin-tab-bar/index"
+  }
+}

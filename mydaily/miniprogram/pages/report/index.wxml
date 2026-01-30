@@ -1,0 +1,149 @@
+<view class="container">
+  <!-- 极简顶部 -->
+  <view class="compact-header">
+    <text class="date-badge">{{reportDate}}</text>
+    <text class="position-badge" wx:if="{{userInfo && userInfo.position}}">{{userInfo.position}}</text>
+  </view>
+
+  <!-- 快捷操作栏 -->
+  <view class="quick-actions" wx:if="{{!isSubmitted && businessIndicators.length > 0}}">
+    <view class="action-btn" bindtap="copyAllYesterdayData" wx:if="{{hasAnyYesterdayData}}">
+      <text class="action-icon">⚡</text>
+      <text class="action-text">复制昨日</text>
+    </view>
+    <view class="action-btn" bindtap="clearAllData">
+      <text class="action-icon">🔄</text>
+      <text class="action-text">清空</text>
+    </view>
+  </view>
+
+  <!-- 进度概览 -->
+  <view class="progress-overview" wx:if="{{businessIndicators.length > 0}}">
+    <view class="progress-info">
+      <text class="progress-label">今日进度</text>
+      <text class="progress-value">{{totalCompletion}}%</text>
+    </view>
+    <progress class="progress-bar" percent="{{totalCompletion}}" activeColor="{{totalCompletion >= 100 ? '#52C41A' : '#1890FF'}}" backgroundColor="#F0F0F0" strokeWidth="8" />
+  </view>
+
+  <!-- 指标列表 - 极简卡片 -->
+  <view class="indicators-container" wx:if="{{businessIndicators.length > 0}}">
+    <view class="indicator-card {{isSubmitted ? 'submitted' : ''}}" wx:for="{{businessIndicators}}" wx:key="code">
+      <!-- 卡片头部 -->
+      <view class="card-header">
+        <view class="indicator-meta">
+          <text class="indicator-title">{{item.name}}</text>
+          <text class="indicator-goal">目标{{item.target}}{{item.unit}}/周</text>
+        </view>
+        <view class="quick-score" wx:if="{{formData[item.code + 'Score']}}">
+          <text class="score-value">{{formData[item.code + 'Score']}}分</text>
+        </view>
+      </view>
+
+      <!-- 快速输入区 -->
+      <view class="quick-input-area">
+        <view class="number-input-group">
+          <view class="input-controls">
+            <view class="control-btn minus" bindtap="adjustValue" data-code="{{item.code}}" data-delta="-1" data-step="1" disabled="{{isSubmitted}}">
+              <text>-</text>
+            </view>
+            <input 
+              class="number-input"
+              type="number"
+              value="{{formData[item.code]}}"
+              bindinput="onNumberInput"
+              data-code="{{item.code}}"
+              disabled="{{isSubmitted}}"
+              placeholder="0"
+            />
+            <view class="control-btn plus" bindtap="adjustValue" data-code="{{item.code}}" data-delta="1" data-step="1" disabled="{{isSubmitted}}">
+              <text>+</text>
+            </view>
+          </view>
+          <text class="input-unit">{{item.unit}}</text>
+        </view>
+
+        <!-- 快捷数字标签 -->
+        <view class="quick-tags" wx:if="{{!isSubmitted}}">
+          <text class="tag" wx:for="{{item.quickValues}}" wx:key="index" wx:for-item="val" bindtap="setQuickValue" data-code="{{item.code}}" data-value="{{val}}">{{val}}</text>
+          <text class="tag tag-highlight" bindtap="setQuickValue" data-code="{{item.code}}" data-value="{{item.target}}">目标{{item.target}}</text>
+        </view>
+      </view>
+
+      <!-- 进度条 -->
+      <view class="item-progress">
+        <progress 
+          percent="{{formData[item.code + 'Completion'] || 0}}" 
+          activeColor="{{formData[item.code + 'Completion'] >= 100 ? '#52C41A' : '#1890FF'}}" 
+          backgroundColor="#F0F0F0" 
+          strokeWidth="6" 
+        />
+        <text class="progress-percent">{{formData[item.code + 'Completion'] || 0}}%</text>
+      </view>
+
+      <!-- 超额完成区域（可折叠） -->
+      <view class="bonus-section {{showBonus[item.code] ? 'expanded' : ''}}" wx:if="{{formData[item.code] > item.target}}">
+        <view class="bonus-header" bindtap="toggleBonus" data-code="{{item.code}}">
+          <text class="bonus-label">🎯 超额完成 +{{formData[item.code] - item.target}}{{item.unit}}</text>
+          <text class="bonus-arrow">{{showBonus[item.code] ? '▼' : '▶'}}</text>
+        </view>
+        <view class="bonus-content" wx:if="{{showBonus[item.code]}}">
+          <view class="bonus-details">
+            <text class="bonus-text">基础得分：{{item.baseScore || 0}}分</text>
+            <text class="bonus-text bonus-highlight">超额奖励：+{{item.bonusScore || 0}}分</text>
+            <text class="bonus-text bonus-total">总得分：{{formData[item.code + 'Score']}}分</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">暂无指标</text>
+  </view>
+
+  <!-- 底部提交栏 -->
+  <view class="footer-bar" wx:if="{{businessIndicators.length > 0}}">
+    <view class="summary-info">
+      <view class="summary-item">
+        <text class="summary-label">总分</text>
+        <text class="summary-value primary">{{businessTotalScore}}</text>
+      </view>
+      <view class="summary-divider"></view>
+      <view class="summary-item">
+        <text class="summary-label">完成</text>
+        <text class="summary-value {{totalCompletion >= 100 ? 'success' : ''}}">{{totalCompletion}}%</text>
+      </view>
+    </view>
+    <button class="submit-btn {{isSubmitted ? 'modify' : ''}}" bindtap="onSubmit">
+      <text wx:if="{{!isSubmitted}}">✓ 提交</text>
+      <text wx:else>✏️ 修改</text>
+    </button>
+  </view>
+
+  <!-- 提交成功弹窗 -->
+  <view class="success-modal {{showSuccessModal ? 'show' : ''}}" wx:if="{{showSuccessModal}}">
+    <view class="modal-content">
+      <text class="modal-icon">✅</text>
+      <text class="modal-title">填报成功！</text>
+      <view class="modal-summary">
+        <view class="summary-row">
+          <text class="row-label">填报日期：</text>
+          <text class="row-value">{{reportDate}}</text>
+        </view>
+        <view class="summary-row">
+          <text class="row-label">完成指标：</text>
+          <text class="row-value">{{completedCount}}/{{businessIndicators.length}}</text>
+        </view>
+        <view class="summary-row highlight">
+          <text class="row-label">今日得分：</text>
+          <text class="row-value score">{{businessTotalScore}}分</text>
+        </view>
+      </view>
+      <button class="modal-btn" bindtap="closeSuccessModal">确定</button>
+    </view>
+    <view class="modal-mask" bindtap="closeSuccessModal"></view>
+  </view>
+</view>
+

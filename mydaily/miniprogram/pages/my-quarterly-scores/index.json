@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "我的季度得分",
+  "usingComponents": {
+    "skeleton": "/components/skeleton/index"
+  }
+}

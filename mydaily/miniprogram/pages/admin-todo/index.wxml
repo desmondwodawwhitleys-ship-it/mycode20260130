@@ -1,0 +1,47 @@
+<view class="container">
+  <!-- 发布待办 -->
+  <view class="add-todo-card">
+    <view class="card-title">发布待办事项</view>
+    <textarea 
+      class="todo-input"
+      placeholder="请输入待办事项内容..."
+      value="{{newTodo}}"
+      bindinput="onTodoInput"
+      maxlength="200"
+      show-confirm-bar="{{false}}"
+    ></textarea>
+    <view class="input-footer">
+      <text class="char-count">{{newTodo.length}}/200</text>
+      <button class="add-btn" bindtap="addTodo" disabled="{{!newTodo}}">
+        发布
+      </button>
+    </view>
+  </view>
+
+  <!-- 待办列表 -->
+  <view class="todo-list">
+    <view class="list-title">待办事项 ({{todoList.length}})</view>
+    
+    <view class="todo-item" wx:for="{{todoList}}" wx:key="_id">
+      <view class="todo-content">
+        <view class="todo-text">{{item.content}}</view>
+        <view class="todo-meta">
+          <text class="todo-publisher">{{item.publisher}}</text>
+          <text class="todo-time">{{item.publishTime}}</text>
+        </view>
+      </view>
+      <view class="todo-actions">
+        <view class="action-btn edit" bindtap="editTodo" data-todo="{{item}}">
+          <text>编辑</text>
+        </view>
+        <view class="action-btn delete" bindtap="deleteTodo" data-id="{{item._id}}">
+          <text>删除</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{todoList.length === 0}}">
+      <text>暂无待办事项</text>
+    </view>
+  </view>
+</view>

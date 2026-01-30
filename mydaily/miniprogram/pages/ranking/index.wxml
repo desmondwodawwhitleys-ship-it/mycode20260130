@@ -1,0 +1,90 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">全员排名</text>
+    <text class="page-subtitle">{{currentYear}}年第{{weekNumber}}周</text>
+  </view>
+
+  <!-- 刷新按钮 -->
+  <view class="refresh-btn-container">
+    <button class="refresh-btn" bindtap="refreshRankings">刷新排名</button>
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="tabs-container">
+    <view class="tabs-scroll">
+      <view
+        class="tab-item {{activeTab === 'all' ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-tab="all"
+      >
+        <text class="tab-text">全员</text>
+      </view>
+      <view
+        wx:for="{{positions}}"
+        wx:key="*this"
+        class="tab-item {{activeTab === item ? 'active' : ''}}"
+        bindtap="switchPosition"
+        data-position="{{item}}"
+      >
+        <text class="tab-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 排名列表 -->
+  <view class="ranking-container" wx:if="{{!loading}}">
+    <!-- 全员排名 -->
+    <view class="ranking-list" wx:if="{{activeTab === 'all'}}">
+      <view class="ranking-item {{currentUserId === item.user_id ? 'current-user' : ''}}" wx:for="{{allRankings}}" wx:key="user_id">
+        <view class="rank-info">
+          <text class="rank-badge rank-{{item.rank}}">{{item.rank}}</text>
+          <text class="current-user-badge" wx:if="{{currentUserId === item.user_id}}">我</text>
+        </view>
+        <view class="user-info">
+          <image class="user-avatar" src="{{item.user[0].avatar || '/images/avatar.png'}}" mode="aspectFill"></image>
+          <view class="user-detail">
+            <text class="user-name">{{item.user[0].realName || item.user[0].name}}</text>
+            <text class="user-position">{{item.position}}</text>
+          </view>
+        </view>
+        <view class="score-info">
+          <text class="score-value">{{item.total_score}}</text>
+          <text class="score-label">分</text>
+        </view>
+      </view>
+      <view class="empty-state" wx:if="{{allRankings.length === 0}}">
+        <text class="empty-text">暂无数据</text>
+      </view>
+    </view>
+
+    <!-- 各岗位排名 -->
+    <view class="ranking-list" wx:if="{{activeTab !== 'all'}}">
+      <view class="ranking-item {{currentUserId === item.user_id ? 'current-user' : ''}}" wx:for="{{positionRankings[activeTab]}}" wx:key="user_id">
+        <view class="rank-info">
+          <text class="rank-badge rank-{{item.rank}}">{{item.rank}}</text>
+          <text class="current-user-badge" wx:if="{{currentUserId === item.user_id}}">我</text>
+        </view>
+        <view class="user-info">
+          <image class="user-avatar" src="{{item.user[0].avatar || '/images/avatar.png'}}" mode="aspectFill"></image>
+          <view class="user-detail">
+            <text class="user-name">{{item.user[0].realName || item.user[0].name}}</text>
+            <text class="user-position">{{item.user[0].position}}</text>
+          </view>
+        </view>
+        <view class="score-info">
+          <text class="score-value">{{item.total_score}}</text>
+          <text class="score-label">分</text>
+        </view>
+      </view>
+      <view class="empty-state" wx:if="{{positionRankings[activeTab].length === 0}}">
+        <text class="empty-text">暂无数据</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+</view>

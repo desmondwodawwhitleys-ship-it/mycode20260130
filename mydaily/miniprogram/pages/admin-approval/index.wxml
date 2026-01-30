@@ -1,0 +1,126 @@
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="header-title">审批管理</text>
+    <text class="header-subtitle">管理角色变更申请</text>
+  </view>
+
+  <!-- 筛选标签 -->
+  <view class="filter-tabs">
+    <view 
+      class="tab-item {{activeTab === 'pending' ? 'active' : ''}}" 
+      bindtap="switchTab"
+      data-tab="pending"
+    >
+      <text class="tab-text">待审批 ({{pendingCount}})</text>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'approved' ? 'active' : ''}}" 
+      bindtap="switchTab"
+      data-tab="approved"
+    >
+      <text class="tab-text">已通过</text>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'rejected' ? 'active' : ''}}" 
+      bindtap="switchTab"
+      data-tab="rejected"
+    >
+      <text class="tab-text">已拒绝</text>
+    </view>
+  </view>
+
+  <!-- 申请列表 -->
+  <view class="request-list">
+    <!-- 待审批列表 -->
+    <view 
+      class="request-card" 
+      wx:for="{{requestList}}" 
+      wx:key="_id"
+    >
+      <view class="card-header">
+        <view class="user-info">
+          <text class="user-name">{{item.user_name || '未命名'}}</text>
+          <text class="request-time">{{item.create_time}}</text>
+        </view>
+        <view class="status-badge status-{{item.status}}">
+          <text wx:if="{{item.status === 0}}">待审批</text>
+          <text wx:if="{{item.status === 1}}">已通过</text>
+          <text wx:if="{{item.status === 2}}">已拒绝</text>
+        </view>
+      </view>
+
+      <view class="card-body">
+        <view class="change-info">
+          <view class="info-item">
+            <text class="info-label">当前岗位：</text>
+            <text class="info-value">{{item.current_position}}</text>
+          </view>
+          <view class="info-arrow">→</view>
+          <view class="info-item">
+            <text class="info-label">申请岗位：</text>
+            <text class="info-value highlight">{{item.new_position}}</text>
+          </view>
+        </view>
+
+        <view class="reason-section" wx:if="{{item.reason}}">
+          <text class="reason-label">变更理由：</text>
+          <text class="reason-text">{{item.reason}}</text>
+        </view>
+
+        <!-- 拒绝理由（仅已拒绝显示） -->
+        <view class="reason-section reject" wx:if="{{item.status === 2 && item.reject_reason}}">
+          <text class="reason-label">拒绝理由：</text>
+          <text class="reason-text">{{item.reject_reason}}</text>
+        </view>
+
+        <!-- 审批人信息（仅已审批显示） -->
+        <view class="approver-info" wx:if="{{item.status !== 0}}">
+          <text class="approver-label">审批人：</text>
+          <text class="approver-name">{{item.admin_name || '管理员'}}</text>
+          <text class="approve-time">{{item.approve_time}}</text>
+        </view>
+      </view>
+
+      <!-- 操作按钮（仅待审批显示） -->
+      <view class="card-actions" wx:if="{{item.status === 0}}">
+        <button class="action-btn reject" bindtap="rejectRequest" data-id="{{item._id}}">
+          拒绝
+        </button>
+        <button class="action-btn approve" bindtap="approveRequest" data-id="{{item._id}}">
+          通过
+        </button>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{requestList.length === 0}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无审批申请</text>
+    </view>
+  </view>
+
+  <!-- 拒绝理由弹窗 -->
+  <view class="modal-mask" wx:if="{{showRejectModal}}" bindtap="closeRejectModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">拒绝申请</text>
+        <view class="modal-close" bindtap="closeRejectModal">✕</view>
+      </view>
+      <view class="modal-body">
+        <textarea
+          class="reject-textarea"
+          placeholder="请输入拒绝理由（必填）"
+          bindinput="onRejectReasonInput"
+          value="{{rejectReason}}"
+          maxlength="200"
+        ></textarea>
+        <text class="input-hint">{{rejectReason.length}}/200</text>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel" bindtap="closeRejectModal">取消</button>
+        <button class="modal-btn confirm" bindtap="confirmReject">确认拒绝</button>
+      </view>
+    </view>
+  </view>
+</view>

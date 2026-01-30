@@ -1,0 +1,73 @@
+<view class="container">
+  <view class="header">
+    <text class="title">🔐 数据库权限设置指南</text>
+  </view>
+
+  <view class="info-box warning">
+    <text class="info-title">⚠️ 问题说明</text>
+    <text class="info-text">员工和游客查看排名时显示0分，是因为没有权限读取数据库集合。需要管理员在云开发控制台设置权限。</text>
+  </view>
+
+  <view class="steps">
+    <view class="step">
+      <view class="step-number">1</view>
+      <view class="step-content">
+        <text class="step-title">打开云开发控制台</text>
+        <text class="step-desc">点击下方按钮复制控制台链接，然后在浏览器中打开</text>
+      </view>
+    </view>
+
+    <view class="step">
+      <view class="step-number">2</view>
+      <view class="step-content">
+        <text class="step-title">设置 performance_records 权限</text>
+        <text class="step-desc">
+          • 找到 performance_records 集合
+          • 点击"权限设置"
+          • 选择"所有用户可读，仅创建者可写"
+          • 点击"保存"
+        </text>
+      </view>
+    </view>
+
+    <view class="step">
+      <view class="step-number">3</view>
+      <view class="step-content">
+        <text class="step-title">设置 grades 权限</text>
+        <text class="step-desc">
+          • 找到 grades 集合
+          • 点击"权限设置"
+          • 选择"所有用户可读，仅创建者可写"
+          • 点击"保存"
+        </text>
+      </view>
+    </view>
+
+    <view class="step">
+      <view class="step-number">4</view>
+      <view class="step-content">
+        <text class="step-title">验证设置</text>
+        <text class="step-desc">以员工或游客身份访问排名页面，应该能看到所有员工的分数</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="info-box tip">
+    <text class="info-title">💡 提示</text>
+    <text class="info-text">设置权限后可能需要等待1-2分钟才能生效。如果仍然看不到数据，请尝试刷新小程序或重新登录。</text>
+  </view>
+
+  <view class="actions">
+    <button class="action-btn primary" bindtap="goToCloudConsole">
+      🌐 打开云开发控制台
+    </button>
+    <button class="action-btn secondary" bindtap="copyInstructions">
+      📋 复制设置说明
+    </button>
+  </view>
+
+  <view class="env-info">
+    <text class="env-label">当前环境ID:</text>
+    <text class="env-value">{{envId}}</text>
+  </view>
+</view>

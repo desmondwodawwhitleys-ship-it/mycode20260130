@@ -1,0 +1,66 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">{{realName ? '编辑特殊用户配置' : '添加特殊用户配置'}}</text>
+  </view>
+
+  <!-- 用户信息 -->
+  <view class="user-info">
+    <view class="info-item">
+      <text class="info-label">用户姓名:</text>
+      <input
+        class="info-input"
+        type="text"
+        value="{{realName}}"
+        bindinput="onRealNameChange"
+        placeholder="请输入用户姓名"
+      />
+    </view>
+    <view class="info-item">
+      <text class="info-label">岗位:</text>
+      <picker
+        class="info-picker"
+        range="{{positionList}}"
+        value="{{positionIndex}}"
+        bindchange="onPositionChange"
+      >
+        <view class="picker-value">{{position || '请选择岗位'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 指标配置列表 -->
+  <view class="config-section">
+    <view class="section-header">
+      <text class="section-title">指标配置</text>
+      <text class="section-desc">修改用户的任务指标</text>
+    </view>
+
+    <view class="indicator-list">
+      <view class="indicator-item" wx:for="{{indicators}}" wx:key="name">
+        <view class="indicator-info">
+          <text class="indicator-name">{{item.name}}</text>
+          <text class="indicator-category">{{item.category}}</text>
+        </view>
+        <view class="indicator-input">
+          <input
+            class="target-input"
+            type="number"
+            value="{{item.target}}"
+            bindinput="onTargetChange"
+            data-index="{{index}}"
+          />
+          <text class="target-unit">{{item.unit}}/周</text>
+        </view>
+      </view>
+
+      <view class="empty-indicator" wx:if="{{indicators.length === 0}}">
+        <text class="empty-text">暂无指标配置</text>
+      </view>
+    </view>
+
+    <view class="save-btn" bindtap="saveUserConfig">
+      <text>保存配置</text>
+    </view>
+  </view>
+</view>

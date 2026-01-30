@@ -1,0 +1,308 @@
+<view class="container">
+  <!-- 员工信息 -->
+  <view class="employee-header">
+    <view class="employee-info">
+      <view class="name">{{employee.realName}}</view>
+      <view class="position">{{employee.position}}</view>
+      <view class="week-info" wx:if="{{week}}">周数: 本季度第{{week}}周</view>
+    </view>
+    <view class="score-display">
+      <view class="score-label">当前得分</view>
+      <view class="score-value">{{isEditing ? editedScore : currentScore}}</view>
+    </view>
+  </view>
+
+  <!-- 编辑控制 - 只有管理员可以编辑 -->
+  <view class="edit-controls" wx:if="{{!isEmployee}}">
+    <button wx:if="{{!isEditing}}" type="primary" bindtap="toggleEditMode">编辑得分</button>
+    <view wx:else class="edit-buttons">
+      <button type="primary" bindtap="saveScoreChanges">保存</button>
+      <button type="default" bindtap="cancelEdit">取消</button>
+    </view>
+  </view>
+  <!-- 员工只读提示 -->
+  <view class="readonly-notice" wx:if="{{isEmployee}}">
+    <view class="notice-icon">👁️</view>
+    <text>只读模式：评分由管理员进行</text>
+  </view>
+
+  <!-- 得分详情 -->
+  <view class="score-details">
+    <!-- 运营服务得分 -->
+    <view class="section">
+      <view class="section-title">运营服务得分 (满分: {{operationTotalScore}})</view>
+      
+      <view class="score-items">
+        <!-- 客服经理 -->
+        <block wx:if="{{employee.position === '客服经理'}}">
+          <view class="score-item">
+            <view class="item-label">现金差错</view>
+            <view class="item-value">
+              <input 
+                wx:if="{{isEditing}}" 
+                type="number" 
+                min="0" 
+                max="10" 
+                value="{{operationScores.cashError}}" 
+                bindinput="handleOperationScoreChange" 
+                data-field="cashError"
+                class="score-input"
+              />
+              <view wx:else class="score-text">{{operationScores.cashError}}</view>
+            </view>
+          </view>
+          <view class="score-item">
+            <view class="item-label">集中退回</view>
+            <view class="item-value">
+              <input 
+                wx:if="{{isEditing}}" 
+                type="number" 
+                min="0" 
+                max="20" 
+                value="{{operationScores.centralReturn}}" 
+                bindinput="handleOperationScoreChange" 
+                data-field="centralReturn"
+                class="score-input"
+              />
+              <view wx:else class="score-text">{{operationScores.centralReturn}}</view>
+            </view>
+          </view>
+          <view class="score-item">
+            <view class="item-label">远程授权</view>
+            <view class="item-value">
+              <input 
+                wx:if="{{isEditing}}" 
+                type="number" 
+                min="0" 
+                max="20" 
+                value="{{operationScores.remoteAuth}}" 
+                bindinput="handleOperationScoreChange" 
+                data-field="remoteAuth"
+                class="score-input"
+              />
+              <view wx:else class="score-text">{{operationScores.remoteAuth}}</view>
+            </view>
+          </view>
+        </block>
+        
+        <!-- 大堂经理 -->
+        <block wx:elif="{{employee.position === '大堂经理'}}">
+          <view class="score-item">
+            <view class="item-label">预约率</view>
+            <view class="item-value">
+              <input 
+                wx:if="{{isEditing}}" 
+                type="number" 
+                min="0" 
+                max="15" 
+                value="{{operationScores.appointmentRate}}" 
+                bindinput="handleOperationScoreChange" 
+                data-field="appointmentRate"
+                class="score-input"
+              />
+              <view wx:else class="score-text">{{operationScores.appointmentRate}}</view>
+            </view>
+          </view>
+          <view class="score-item">
+            <view class="item-label">迁移率</view>
+            <view class="item-value">
+              <input 
+                wx:if="{{isEditing}}" 
+                type="number" 
+                min="0" 
+                max="15" 
+                value="{{operationScores.migrationRate}}" 
+                bindinput="handleOperationScoreChange" 
+                data-field="migrationRate"
+                class="score-input"
+              />
+              <view wx:else class="score-text">{{operationScores.migrationRate}}</view>
+            </view>
+          </view>
+          <view class="score-item">
+            <view class="item-label">平台触达</view>
+            <view class="item-value">
+              <input 
+                wx:if="{{isEditing}}" 
+                type="number" 
+                min="0" 
+                max="10" 
+                value="{{operationScores.platformTouch}}" 
+                bindinput="handleOperationScoreChange" 
+                data-field="platformTouch"
+                class="score-input"
+              />
+              <view wx:else class="score-text">{{operationScores.platformTouch}}</view>
+            </view>
+          </view>
+        </block>
+        
+        <!-- 客户经理 -->
+        <block wx:else>
+          <view class="score-item">
+            <view class="item-label">新增客户</view>
+            <view class="item-value">
+              <input 
+                wx:if="{{isEditing}}" 
+                type="number" 
+                min="0" 
+                max="10" 
+                value="{{operationScores.newCustomer}}" 
+                bindinput="handleOperationScoreChange" 
+                data-field="newCustomer"
+                class="score-input"
+              />
+              <view wx:else class="score-text">{{operationScores.newCustomer}}</view>
+            </view>
+          </view>
+          <view class="score-item">
+            <view class="item-label">客户拜访</view>
+            <view class="item-value">
+              <input 
+                wx:if="{{isEditing}}" 
+                type="number" 
+                min="0" 
+                max="10" 
+                value="{{operationScores.customerVisit}}" 
+                bindinput="handleOperationScoreChange" 
+                data-field="customerVisit"
+                class="score-input"
+              />
+              <view wx:else class="score-text">{{operationScores.customerVisit}}</view>
+            </view>
+          </view>
+          <view class="score-item">
+            <view class="item-label">客户投诉</view>
+            <view class="item-value">
+              <input 
+                wx:if="{{isEditing}}" 
+                type="number" 
+                min="0" 
+                max="10" 
+                value="{{operationScores.customerComplaint}}" 
+                bindinput="handleOperationScoreChange" 
+                data-field="customerComplaint"
+                class="score-input"
+              />
+              <view wx:else class="score-text">{{operationScores.customerComplaint}}</view>
+            </view>
+          </view>
+        </block>
+      </view>
+      
+      <view class="subtotal">
+        <view class="subtotal-label">运营服务小计</view>
+        <view class="subtotal-value">{{operationScore}}</view>
+      </view>
+    </view>
+
+    <!-- 内部管理得分 -->
+    <view class="section">
+      <view class="section-title">内部管理得分 (满分: 20)</view>
+      
+      <view class="score-items">
+        <view class="score-item">
+          <view class="item-label">考勤</view>
+          <view class="item-value">
+            <input 
+              wx:if="{{isEditing}}" 
+              type="number" 
+              min="0" 
+              max="5" 
+              value="{{managementScores.attendance}}" 
+              bindinput="handleManagementScoreChange" 
+              data-field="attendance"
+              class="score-input"
+            />
+            <view wx:else class="score-text">{{managementScores.attendance}}</view>
+          </view>
+        </view>
+        <view class="score-item">
+          <view class="item-label">卫生</view>
+          <view class="item-value">
+            <input 
+              wx:if="{{isEditing}}" 
+              type="number" 
+              min="0" 
+              max="5" 
+              value="{{managementScores.hygiene}}" 
+              bindinput="handleManagementScoreChange" 
+              data-field="hygiene"
+              class="score-input"
+            />
+            <view wx:else class="score-text">{{managementScores.hygiene}}</view>
+          </view>
+        </view>
+        <view class="score-item">
+          <view class="item-label">活动</view>
+          <view class="item-value">
+            <input 
+              wx:if="{{isEditing}}" 
+              type="number" 
+              min="0" 
+              max="10" 
+              value="{{managementScores.activity}}" 
+              bindinput="handleManagementScoreChange" 
+              data-field="activity"
+              class="score-input"
+            />
+            <view wx:else class="score-text">{{managementScores.activity}}</view>
+          </view>
+        </view>
+      </view>
+      
+      <view class="subtotal">
+        <view class="subtotal-label">内部管理小计</view>
+        <view class="subtotal-value">{{managementScore}}</view>
+      </view>
+    </view>
+
+    <!-- 业务得分 -->
+    <view class="section">
+      <view class="section-title">业务得分</view>
+      
+      <view class="score-item">
+        <view class="item-label">业务得分</view>
+        <view class="item-value">
+          <input 
+            wx:if="{{isEditing}}" 
+            type="number" 
+            min="0" 
+            value="{{businessScore}}" 
+            bindinput="handleBusinessScoreChange"
+            class="score-input"
+          />
+          <view wx:else class="score-text">{{businessScore}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 总分计算 -->
+    <view class="total-score">
+      <view class="total-label">总分计算</view>
+      <view class="total-formula">
+        运营服务得分 + 内部管理得分 + 业务得分 = {{isEditing ? editedScore : currentScore}}
+      </view>
+      <view class="total-detail">
+        {{operationScore}} + {{managementScore}} + {{businessScore}} = {{isEditing ? editedScore : currentScore}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 评分历史 -->
+  <view class="score-history" wx:if="{{scoreDetails}}">
+    <view class="section-title">评分历史</view>
+    <view class="history-item">
+      <view class="history-label">评分日期</view>
+      <view class="history-value">{{scoreDetails.date}}</view>
+    </view>
+    <view class="history-item">
+      <view class="history-label">评分人</view>
+      <view class="history-value">{{scoreDetails.graderName || '系统'}}</view>
+    </view>
+    <view class="history-item">
+      <view class="history-label">最后更新</view>
+      <view class="history-value">{{scoreDetails.updateTime ? (scoreDetails.updateTime | formatTime) : '无'}}</view>
+    </view>
+  </view>
+</view>

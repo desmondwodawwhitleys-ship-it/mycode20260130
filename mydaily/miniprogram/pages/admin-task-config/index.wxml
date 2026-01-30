@@ -1,0 +1,88 @@
+<view class="container">
+  <!-- 岗位选择 -->
+  <view class="position-selector">
+    <view class="position-list">
+      <view
+        class="position-item {{item === selectedPosition ? 'active' : ''}}"
+        wx:for="{{positionList}}"
+        wx:key="*this"
+        bindtap="switchPosition"
+        data-position="{{item}}"
+      >
+        <text class="position-name">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 指标配置列表 -->
+  <view class="config-section">
+    <view class="section-header">
+      <text class="section-title">本周经营发展指标配置</text>
+      <text class="section-desc">修改本周的任务指标</text>
+    </view>
+
+    <view class="indicator-list">
+      <view class="indicator-item" wx:for="{{indicatorConfig}}" wx:key="name">
+        <view class="indicator-info">
+          <text class="indicator-name">{{item.name}}</text>
+          <text class="indicator-category">{{item.category}}</text>
+        </view>
+        <view class="indicator-input">
+          <input
+            class="target-input"
+            type="number"
+            value="{{item.target}}"
+            bindinput="onTargetChange"
+            data-index="{{index}}"
+          />
+          <text class="target-unit">{{item.unit}}/周</text>
+        </view>
+      </view>
+
+      <view class="empty-indicator" wx:if="{{indicatorConfig.length === 0}}">
+        <text class="empty-text">暂无指标配置</text>
+      </view>
+    </view>
+
+    <view class="save-btn" bindtap="saveIndicatorConfig">
+      <text>保存配置</text>
+    </view>
+  </view>
+
+  <!-- 特殊用户配置 -->
+  <view class="special-section">
+    <view class="section-header">
+      <text class="section-title">特殊用户配置</text>
+      <view class="header-actions">
+        <view class="reset-btn" bindtap="resetToDefault">
+          <text>重置</text>
+        </view>
+        <view class="add-btn" bindtap="addSpecialUser">
+          <text>+</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="special-list">
+      <view class="special-item" wx:for="{{specialUserConfig}}" wx:key="realName">
+        <view class="special-info">
+          <text class="special-name">{{item.realName}}</text>
+          <text class="special-position">{{item.position}}</text>
+          <text class="special-count">{{item.indicators.length}}个指标</text>
+        </view>
+        <view class="special-actions">
+          <view class="action-btn edit-btn" bindtap="editSpecialUser" data-index="{{index}}">
+            <text>编辑</text>
+          </view>
+          <view class="action-btn delete-btn" bindtap="deleteSpecialUser" data-index="{{index}}">
+            <text>删除</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-special" wx:if="{{specialUserConfig.length === 0}}">
+        <text class="empty-text">暂无特殊用户配置</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+{
+  "name": "getAllEmployeeRecords",
+  "version": "1.0.0",
+  "description": "获取所有员工的填报数据（管理员专用）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

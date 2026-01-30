@@ -1,0 +1,9 @@
+{
+  "name": "submitRoleChange",
+  "version": "1.0.0",
+  "description": "提交角色变更申请",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "skeleton": "/components/skeleton/index"
+  },
+  "navigationBarTitleText": "业绩展示"
+}

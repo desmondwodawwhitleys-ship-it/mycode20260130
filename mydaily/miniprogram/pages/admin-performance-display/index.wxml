@@ -1,0 +1,121 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">业绩展示</text>
+    <text class="page-desc">查看每周平均得分变动趋势</text>
+  </view>
+
+  <!-- 切换选项 -->
+  <view class="options-bar">
+    <!-- 视图切换 -->
+    <view class="option-group">
+      <text class="option-label">视图:</text>
+      <view class="option-buttons">
+        <button class="option-btn {{viewType === 'team' ? 'active' : ''}}" bindtap="switchViewType" data-type="team">
+          <text>团队</text>
+        </button>
+        <button class="option-btn {{viewType === 'individual' ? 'active' : ''}}" bindtap="switchViewType" data-type="individual">
+          <text>个人</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 图表类型切换 -->
+    <view class="option-group">
+      <text class="option-label">图表:</text>
+      <view class="option-buttons">
+        <button class="option-btn {{chartType === 'bar' ? 'active' : ''}}" bindtap="switchChartType" data-type="bar">
+          <text>柱状图</text>
+        </button>
+        <button class="option-btn {{chartType === 'line' ? 'active' : ''}}" bindtap="switchChartType" data-type="line">
+          <text>折线图</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 员工选择 -->
+    <view class="option-group" wx:if="{{viewType === 'individual'}}">
+      <text class="option-label">员工:</text>
+      <button class="option-btn employee-btn" bindtap="showEmployeePicker">
+        <text>{{selectedEmployee || '选择员工'}}</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 图表展示 -->
+  <view class="chart-section">
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 柱状图 -->
+    <view class="chart-container" wx:elif="{{chartType === 'bar' && !loading}}">
+      <view class="chart-header">
+        <text class="chart-title">{{viewType === 'team' ? '团队平均得分' : selectedEmployee + '的得分'}}</text>
+        <text class="chart-subtitle">每周得分趋势</text>
+      </view>
+      <view class="bar-chart">
+        <view class="chart-x-axis">
+          <text class="axis-label" wx:for="{{weeks}}" wx:key="*this">{{item}}</text>
+        </view>
+        <view class="chart-bars">
+          <view class="bar-item" wx:for="{{performanceData}}" wx:key="index">
+            <view class="bar-container">
+              <view class="bar" style="height: {{item * 3}}rpx;">
+                <text class="bar-value">{{item}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 折线图 -->
+    <view class="chart-container" wx:elif="{{chartType === 'line' && !loading}}">
+      <view class="chart-header">
+        <text class="chart-title">{{viewType === 'team' ? '团队平均得分' : selectedEmployee + '的得分'}}</text>
+        <text class="chart-subtitle">每周得分趋势</text>
+      </view>
+      <view class="line-chart">
+        <view class="chart-x-axis">
+          <text class="axis-label" wx:for="{{weeks}}" wx:key="*this">{{item}}</text>
+        </view>
+        <view class="chart-line">
+          <view class="line-path">
+            <!-- 这里简化实现，实际项目中可以使用canvas -->
+            <view class="line-points">
+              <view class="point" wx:for="{{performanceData}}" wx:key="index" style="left: {{(index / (performanceData.length - 1)) * 100}}%; bottom: {{item * 3}}rpx;">
+                <text class="point-value">{{item}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <text>暂无数据</text>
+    </view>
+  </view>
+
+  <!-- 员工选择器弹窗 -->
+  <view class="modal-overlay" wx:if="{{showEmployeePicker}}" bindtap="cancelEmployeePicker">
+    <view class="modal" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">选择员工</text>
+        <view class="modal-close" bindtap="cancelEmployeePicker">×</view>
+      </view>
+      <view class="modal-body">
+        <picker-view
+          class="picker-view"
+          value="{{[0]}}"
+          bindchange="selectEmployee"
+        >
+          <picker-view-column>
+            <text class="picker-item" wx:for="{{employees}}" wx:key="name">{{item.name}}</text>
+          </picker-view-column>
+        </picker-view>
+      </view>
+    </view>
+  </view>
+</view>

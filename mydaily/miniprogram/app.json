@@ -1,0 +1,76 @@
+{
+  "pages": [
+    "pages/employee-login/index",
+    "pages/admin-login/index",
+    "pages/terms-of-service/index",
+    "pages/init-db/index",
+    "pages/admin-home/index",
+    "pages/admin-grading/index",
+    "pages/admin-display/index",
+    "pages/admin-profile/index",
+    "pages/admin-grade-detail/index",
+    "pages/admin-todo/index",
+    "pages/admin-task-config/index",
+    "pages/admin-person-config/index",
+    "pages/admin-performance-display/index",
+    "pages/admin-special-user/index",
+    "pages/admin-product-config/index",
+    "pages/admin-task-config-new/index",
+    "pages/product-progress/index",
+    "pages/index/index",
+    "pages/report/index",
+    "pages/display/index",
+    "pages/my-quarterly-scores/index",
+    "pages/profile/index",
+    "pages/todo/index",
+    "pages/display/teamStats",
+    "pages/report/detail",
+    "pages/ranking/index",
+    "pages/admin-approval/index",
+    "pages/permission-guide/index",
+    "pages/no-permission/index",
+    "pages/employee-score-detail/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#D92121",
+    "navigationBarTitleText": "TeamFlow",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "custom": false,
+    "color": "#999999",
+    "selectedColor": "#2B65D9",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/icons/home.png",
+        "selectedIconPath": "images/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/report/index",
+        "text": "填报",
+        "iconPath": "images/icons/business.png",
+        "selectedIconPath": "images/icons/business-active.png"
+      },
+      {
+        "pagePath": "pages/display/index",
+        "text": "展示",
+        "iconPath": "images/icons/ranking.png",
+        "selectedIconPath": "images/icons/ranking-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "images/icons/user.png",
+        "selectedIconPath": "images/icons/user-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "cloud": true
+}

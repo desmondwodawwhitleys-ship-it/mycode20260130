@@ -1,0 +1,127 @@
+<view class="container">
+  <!-- 顶部操作栏 -->
+  <view class="header">
+    <view class="header-left">
+      <text class="title">产品进度</text>
+    </view>
+  </view>
+
+  <!-- 时间维度切换 -->
+  <view class="period-selector">
+    <view
+      class="period-item {{timeRange === 'week' ? 'active' : ''}}"
+      bindtap="switchPeriod"
+      data-period="week"
+    >
+      本周
+    </view>
+    <view
+      class="period-item {{timeRange === 'month' ? 'active' : ''}}"
+      bindtap="switchPeriod"
+      data-period="month"
+    >
+      本月
+    </view>
+    <view
+      class="period-item {{timeRange === 'quarter' ? 'active' : ''}}"
+      bindtap="switchPeriod"
+      data-period="quarter"
+    >
+      本季度
+    </view>
+  </view>
+
+  <!-- 产品进度列表 -->
+  <view class="progress-list">
+    <block wx:for="{{productProgress}}" wx:key="product_code">
+      <view class="progress-card" bindtap="showDetail" data-product="{{item}}">
+        <view class="card-header">
+          <view class="product-info">
+            <text class="product-name">{{item.product_name}}</text>
+            <text class="product-unit">{{item.unit}}</text>
+          </view>
+          <view class="progress-value">
+            <text class="percentage">{{item.progress}}%</text>
+            <text class="fraction">{{item.progress_str}}</text>
+          </view>
+        </view>
+
+        <view class="progress-bar-container">
+          <view class="progress-bar">
+            <view
+              class="progress-fill {{item.progress >= 100 ? 'completed' : ''}}"
+              style="width: {{item.progress}}%"
+            ></view>
+          </view>
+        </view>
+
+        <view class="card-stats">
+          <view class="stat-item">
+            <text class="stat-label">完成</text>
+            <text class="stat-value completed">{{item.completed}}</text>
+          </view>
+          <view class="stat-divider"></view>
+          <view class="stat-item">
+            <text class="stat-label">目标</text>
+            <text class="stat-value target">{{item.target}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{productProgress.length === 0}}">
+      <text class="empty-text">暂无进度数据</text>
+      <text class="empty-hint">请先配置任务指标</text>
+    </view>
+  </view>
+
+  <!-- 产品详情弹窗 -->
+  <view class="modal {{showDetailModal ? 'show' : ''}}" wx:if="{{showDetailModal && selectedProduct}}">
+    <view class="modal-mask" bindtap="hideDetailModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">{{selectedProduct.product_name}} 详情</text>
+        <text class="modal-close" bindtap="hideDetailModal">×</text>
+      </view>
+
+      <view class="modal-body">
+        <view class="detail-summary">
+          <view class="summary-item">
+            <text class="summary-label">完成进度</text>
+            <text class="summary-value">{{selectedProduct.progress}}%</text>
+          </view>
+          <view class="summary-item">
+            <text class="summary-label">完成数量</text>
+            <text class="summary-value">{{selectedProduct.completed}}</text>
+          </view>
+          <view class="summary-item">
+            <text class="summary-label">目标数量</text>
+            <text class="summary-value">{{selectedProduct.target}}</text>
+          </view>
+        </view>
+
+        <view class="employee-list-section">
+          <text class="section-title">员工完成情况</text>
+
+          <view class="employee-list">
+            <block wx:for="{{selectedProduct.employees}}" wx:key="name" wx:for-item="emp">
+              <view class="employee-item">
+                <text class="employee-name">{{emp.name}}</text>
+                <text class="employee-value">{{emp.value}}</text>
+              </view>
+            </block>
+
+            <view class="empty-employees" wx:if="{{selectedProduct.employees.length === 0}}">
+              <text>暂无员工数据</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <button class="btn-close" bindtap="hideDetailModal">关闭</button>
+      </view>
+    </view>
+  </view>
+</view>

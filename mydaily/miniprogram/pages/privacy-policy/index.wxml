@@ -1,0 +1,105 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="header-left" wx:if="{{showBackButton}}">
+      <button class="back-btn" bindtap="onBackTap">
+        <text class="back-icon">←</text>
+      </button>
+    </view>
+    <text class="page-title">用户隐私政策</text>
+    <view class="header-right"></view>
+  </view>
+
+  <!-- 政策内容 -->
+  <view class="policy-content">
+    <view class="policy-section">
+      <text class="section-title">1. 隐私政策的适用范围</text>
+      <text class="section-content">
+        本隐私政策适用于我们的小程序提供的所有服务。当您使用我们的服务时，即表示您同意我们按照本隐私政策收集、使用、存储和共享您的信息。
+      </text>
+    </view>
+
+    <view class="policy-section">
+      <text class="section-title">2. 我们收集的信息</text>
+      <text class="section-content">
+        我们可能收集以下信息：
+        • 您的微信用户信息（如昵称、头像）
+        • 您的个人身份信息（如姓名、职位）
+        • 您的工作相关数据（如业绩记录、任务完成情况）
+        • 您的使用行为数据（如登录记录、操作日志）
+      </text>
+    </view>
+
+    <view class="policy-section">
+      <text class="section-title">3. 我们如何使用您的信息</text>
+      <text class="section-content">
+        我们收集的信息将用于：
+        • 提供和改进我们的服务
+        • 处理您的请求和事务
+        • 进行数据分析和业务统计
+        • 确保服务的安全性
+        • 遵守法律法规的要求
+      </text>
+    </view>
+
+    <view class="policy-section">
+      <text class="section-title">4. 信息的存储与保护</text>
+      <text class="section-content">
+        我们采取以下措施保护您的信息：
+        • 使用加密技术存储和传输数据
+        • 限制对信息的访问权限
+        • 定期备份数据
+        • 制定安全事件响应预案
+      </text>
+    </view>
+
+    <view class="policy-section">
+      <text class="section-title">5. 信息的共享</text>
+      <text class="section-content">
+        我们不会向第三方共享您的个人信息，除非：
+        • 获得您的明确授权
+        • 遵守法律法规的要求
+        • 保护我们的合法权益
+        • 提供必要的服务（如支付、物流等）
+      </text>
+    </view>
+
+    <view class="policy-section">
+      <text class="section-title">6. 您的权利</text>
+      <text class="section-content">
+        您有权：
+        • 访问和修改您的个人信息
+        • 要求删除您的个人信息
+        • 限制信息的处理
+        • 撤回对信息处理的授权
+        • 投诉和举报
+      </text>
+    </view>
+
+    <view class="policy-section">
+      <text class="section-title">7. 隐私政策的变更</text>
+      <text class="section-content">
+        我们可能会不时更新本隐私政策。当我们进行重大变更时，将通过适当的方式通知您，并获得您的同意。
+      </text>
+    </view>
+
+    <view class="policy-section">
+      <text class="section-title">8. 联系方式</text>
+      <text class="section-content">
+        如果您对本隐私政策有任何疑问，请通过以下方式联系我们：
+        • 电子邮件：support@example.com
+        • 电话：400-123-4567
+      </text>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="policy-footer">
+    <text class="footer-text">
+      请仔细阅读本隐私政策。如果您不同意本政策的任何内容，您可能无法使用我们的服务。
+    </text>
+    <button class="agree-btn" bindtap="onAgree">
+      <text>我已阅读并同意</text>
+    </button>
+  </view>
+</view>

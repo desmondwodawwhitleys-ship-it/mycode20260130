@@ -1,0 +1,40 @@
+<!--pages/report/detail.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="date">{{date}}</view>
+    <view class="weekday">{{weekday}}</view>
+  </view>
+
+  <!-- 指标列表 -->
+  <view class="indicator-list">
+    <view class="section-title">经营发展指标</view>
+    
+    <view class="indicator-item" wx:for="{{businessIndicators}}" wx:key="code">
+      <view class="indicator-label">
+        <text class="name">{{item.name}}</text>
+        <text class="target">目标：{{item.target}} {{item.unit}}</text>
+      </view>
+      <view class="indicator-input">
+        <input 
+          type="number" 
+          placeholder="请输入" 
+          value="{{formData[item.code]}}"
+          bindinput="onInputChange" 
+          data-code="{{item.code}}"
+          disabled="{{!canEdit}}"
+        />
+        <text class="unit">{{item.unit}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="footer" wx:if="{{canEdit}}">
+    <button class="submit-btn" bindtap="onSubmit">提交</button>
+  </view>
+
+  <!-- 不可编辑提示 -->
+  <view class="edit-tip" wx:if="{{!canEdit}}">
+    <text>仅可编辑今日数据</text>
+  </view>
+</view>

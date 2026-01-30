@@ -1,0 +1,345 @@
+/* Luxury/Refined 风格 - 深蓝色 + 金色 */
+page {
+  background-color: #f7fafc;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 顶部操作栏 */
+.header {
+  background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+  padding: 40rpx 30rpx 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+}
+
+.header-left .title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #ffffff;
+  font-family: 'Noto Serif SC', serif;
+}
+
+.btn-add {
+  background: linear-gradient(135deg, #c9a227 0%, #d4a824 100%);
+  border: none;
+  color: #1a365d;
+  font-weight: 600;
+  padding: 10rpx 24rpx;
+  border-radius: 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(201, 162, 39, 0.4);
+}
+
+.btn-add text {
+  font-size: 32rpx;
+  margin-right: 4rpx;
+}
+
+/* 搜索和筛选 */
+.search-bar {
+  background: #ffffff;
+  padding: 24rpx 30rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  border-bottom: 1rpx solid #e2e8f0;
+}
+
+.search-input {
+  flex: 1;
+  background: #f7fafc;
+  border: 1rpx solid #e2e8f0;
+  border-radius: 8rpx;
+  padding: 16rpx 20rpx;
+  font-size: 28rpx;
+  color: #1a365d;
+}
+
+.category-picker {
+  background: #f7fafc;
+  border: 1rpx solid #e2e8f0;
+  border-radius: 8rpx;
+  padding: 16rpx 20rpx;
+  font-size: 28rpx;
+  color: #1a365d;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  min-width: 180rpx;
+}
+
+.category-picker .arrow {
+  font-size: 20rpx;
+  color: #c9a227;
+}
+
+/* 产品列表 */
+.product-list {
+  padding: 30rpx;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300rpx, 1fr));
+  gap: 24rpx;
+}
+
+.product-card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+  border: 1rpx solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.product-card:active {
+  transform: translateY(-2rpx);
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.12);
+}
+
+.product-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.product-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a365d;
+  font-family: 'Noto Serif SC', serif;
+}
+
+.product-status {
+  font-size: 20rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  font-weight: 500;
+}
+
+.product-status.active {
+  background: rgba(39, 103, 73, 0.1);
+  color: #276749;
+}
+
+.product-status.inactive {
+  background: rgba(197, 48, 48, 0.1);
+  color: #c53030;
+}
+
+.product-info {
+  margin-bottom: 20rpx;
+}
+
+.info-item {
+  display: flex;
+  margin-bottom: 12rpx;
+  font-size: 26rpx;
+}
+
+.info-item .label {
+  color: #718096;
+  min-width: 100rpx;
+}
+
+.info-item .value {
+  color: #1a365d;
+  font-weight: 500;
+}
+
+.product-actions {
+  display: flex;
+  gap: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #e2e8f0;
+}
+
+.btn-edit {
+  flex: 1;
+  background: #1a365d;
+  color: #ffffff;
+  border: none;
+  border-radius: 6rpx;
+  font-size: 26rpx;
+}
+
+.btn-delete {
+  flex: 1;
+  background: #c53030;
+  color: #ffffff;
+  border: none;
+  border-radius: 6rpx;
+  font-size: 26rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 120rpx 0;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #a0aec0;
+}
+
+/* 弹窗 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.modal.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+.modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4rpx);
+}
+
+.modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  max-width: 600rpx;
+  max-height: 85vh;
+  background: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #e2e8f0;
+  background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+  font-family: 'Noto Serif SC', serif;
+}
+
+.modal-close {
+  font-size: 48rpx;
+  color: #ffffff;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 30rpx;
+  overflow-y: auto;
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #1a365d;
+  font-weight: 500;
+  margin-bottom: 16rpx;
+}
+
+.form-input {
+  width: 100%;
+  background: #f7fafc;
+  border: 1rpx solid #e2e8f0;
+  border-radius: 8rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  color: #1a365d;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  border-color: #c9a227;
+  outline: none;
+}
+
+.form-input:disabled {
+  background: #edf2f7;
+  color: #a0aec0;
+}
+
+.form-hint {
+  display: block;
+  font-size: 22rpx;
+  color: #e53e3e;
+  margin-top: 8rpx;
+}
+
+.picker-input {
+  width: 100%;
+  background: #f7fafc;
+  border: 1rpx solid #e2e8f0;
+  border-radius: 8rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  color: #1a365d;
+  box-sizing: border-box;
+}
+
+.switch-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-footer {
+  padding: 24rpx 30rpx;
+  border-top: 1rpx solid #e2e8f0;
+  display: flex;
+  gap: 20rpx;
+}
+
+.modal-footer button {
+  flex: 1;
+  border: none;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.btn-cancel {
+  background: #edf2f7;
+  color: #1a365d;
+}
+
+.btn-confirm {
+  background: linear-gradient(135deg, #c9a227 0%, #d4a824 100%);
+  color: #1a365d;
+  box-shadow: 0 2rpx 8rpx rgba(201, 162, 39, 0.4);
+}

@@ -1,0 +1,168 @@
+<view class="container">
+  <!-- 页面头部 -->
+  <view class="header">
+    <text class="header-title">待办事项</text>
+    <view class="create-btn" bindtap="createTodo">
+      <text class="btn-icon">+</text>
+      <text class="btn-text">新建</text>
+    </view>
+  </view>
+
+  <!-- 类型切换 -->
+  <view class="tabs">
+    <view class="tab {{activeTab === 'personal' ? 'active' : ''}}" bindtap="switchTab" data-tab="personal">
+      <text class="tab-text">个人待办</text>
+      <view class="tab-badge" wx:if="{{personalCount > 0}}">{{personalCount}}</view>
+    </view>
+    <view class="tab {{activeTab === 'team' ? 'active' : ''}}" bindtap="switchTab" data-tab="team">
+      <text class="tab-text">团队待办</text>
+      <view class="tab-badge" wx:if="{{teamCount > 0}}">{{teamCount}}</view>
+    </view>
+    <view class="tab {{activeTab === 'admin' ? 'active' : ''}}" bindtap="switchTab" data-tab="admin">
+      <text class="tab-text">公告待办</text>
+      <view class="tab-badge admin-badge" wx:if="{{adminCount > 0}}">{{adminCount}}</view>
+    </view>
+  </view>
+
+  <!-- 待办列表 -->
+  <view class="todo-list">
+    <!-- 个人待办 -->
+    <view class="todo-section" wx:if="{{activeTab === 'personal'}}">
+      <view class="todo-card" wx:for="{{personalTodos}}" wx:key="id" bindtap="viewTodo" data-id="{{item.id}}">
+        <view class="todo-left" bindtap="toggleComplete" data-id="{{item.id}}" catchtap="true">
+          <view class="todo-checkbox {{item.completed ? 'checked' : ''}}">
+            <text wx:if="{{item.completed}}">✓</text>
+          </view>
+        </view>
+        <view class="todo-right">
+          <text class="todo-title {{item.completed ? 'completed' : ''}}">{{item.title}}</text>
+          <view class="todo-meta">
+            <text class="todo-time">{{item.dueTime}}</text>
+            <view class="todo-tag" wx:if="{{item.urgent}}">重要</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-state" wx:if="{{personalTodos.length === 0}}">
+        <text class="empty-icon">📋</text>
+        <text class="empty-text">暂无待办事项</text>
+      </view>
+    </view>
+
+    <!-- 团队待办 -->
+    <view class="todo-section" wx:if="{{activeTab === 'team'}}">
+      <view class="todo-card team-card" wx:for="{{teamTodos}}" wx:key="id">
+        <view class="todo-left">
+          <view class="team-indicator" wx:if="{{!item.visible}}">🔒</view>
+        </view>
+        <view class="todo-right">
+          <text class="todo-title">{{item.title}}</text>
+          <view class="todo-meta">
+            <text class="todo-type">{{item.type === 'team' ? '团队' : '公开'}}</text>
+            <view class="assignees" wx:if="{{item.assignees.length > 0}}">
+              <image class="assignee-avatar" wx:for="{{item.assignees}}" wx:for-item="assignee" wx:key="id"
+                src="{{assignee.avatar}}" mode="aspectFill"></image>
+            </view>
+          </view>
+          <text class="todo-time">{{item.dueTime}}</text>
+        </view>
+      </view>
+
+      <view class="empty-state" wx:if="{{teamTodos.length === 0}}">
+        <text class="empty-icon">📋</text>
+        <text class="empty-text">暂无团队待办</text>
+      </view>
+    </view>
+
+    <!-- 管理员公告待办 -->
+    <view class="todo-section admin-section" wx:if="{{activeTab === 'admin'}}">
+      <view class="todo-card admin-card" wx:for="{{adminTodos}}" wx:key="_id">
+        <view class="todo-content">
+          <text class="todo-title">{{item.content}}</text>
+          <view class="todo-meta">
+            <text class="todo-publisher">{{item.publisher}}</text>
+            <text class="todo-time">{{item.publishTime}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-state" wx:if="{{adminTodos.length === 0}}">
+        <text class="empty-icon">📢</text>
+        <text class="empty-text">暂无公告待办</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 新建待办弹窗 -->
+<view class="modal-overlay" wx:if="{{showModal}}" bindtap="closeModal">
+  <view class="modal" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">新建待办</text>
+      <view class="modal-close" bindtap="closeModal">×</view>
+    </view>
+
+    <view class="modal-body">
+      <view class="form-group">
+        <text class="form-label">标题</text>
+        <input
+          class="form-input"
+          type="text"
+          placeholder="请输入标题"
+          value="{{newTodo.title}}"
+          bindinput="onTitleInput"
+          maxlength="50"
+        />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">描述</text>
+        <textarea
+          class="form-textarea"
+          placeholder="请输入描述（选填）"
+          value="{{newTodo.description}}"
+          bindinput="onDescInput"
+          maxlength="200"
+          auto-height
+        ></textarea>
+      </view>
+
+      <view class="form-row">
+        <view class="form-group half">
+          <text class="form-label">截止时间</text>
+          <picker mode="datetime" value="{{newTodo.dueTime}}" bindchange="onDueTimeChange">
+            <view class="picker-value">{{newTodo.dueTime || '请选择'}}</view>
+          </picker>
+        </view>
+        <view class="form-group half">
+          <text class="form-label">优先级</text>
+          <view class="priority-options">
+            <view class="priority-option {{newTodo.urgent === false ? 'active' : ''}}" bindtap="setPriority" data-urgent="false">
+              <text>普通</text>
+            </view>
+            <view class="priority-option {{newTodo.urgent === true ? 'active' : ''}}" bindtap="setPriority" data-urgent="true">
+              <text>重要</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-group" wx:if="{{activeTab === 'team'}}">
+        <text class="form-label">类型</text>
+        <view class="type-options">
+          <view class="type-option {{newTodo.type === 'team' ? 'active' : ''}}" bindtap="setType" data-type="team">
+            <text>团队</text>
+          </view>
+          <view class="type-option {{newTodo.type === 'public' ? 'active' : ''}}" bindtap="setType" data-type="public">
+            <text>公开</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="modal-footer">
+      <view class="btn btn-cancel" bindtap="closeModal">取消</view>
+      <view class="btn btn-confirm" bindtap="saveTodo">保存</view>
+    </view>
+  </view>
+</view>

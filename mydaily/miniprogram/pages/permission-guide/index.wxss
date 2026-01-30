@@ -1,0 +1,142 @@
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.header {
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.info-box {
+  padding: 25rpx;
+  border-radius: 16rpx;
+  margin-bottom: 30rpx;
+  border-left: 6rpx solid #ffc107;
+}
+
+.info-box.warning {
+  background: #fff3cd;
+  border-left-color: #ffc107;
+}
+
+.info-box.tip {
+  background: #d1ecf1;
+  border-left-color: #17a2b8;
+}
+
+.info-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 15rpx;
+}
+
+.info-text {
+  display: block;
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: #666;
+}
+
+.steps {
+  margin-bottom: 30rpx;
+}
+
+.step {
+  display: flex;
+  margin-bottom: 30rpx;
+}
+
+.step-number {
+  flex-shrink: 0;
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 36rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.step-content {
+  flex: 1;
+  padding-top: 10rpx;
+}
+
+.step-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.step-desc {
+  display: block;
+  font-size: 26rpx;
+  line-height: 1.8;
+  color: #666;
+}
+
+.actions {
+  margin-bottom: 30rpx;
+}
+
+.action-btn {
+  width: 100%;
+  height: 90rpx;
+  line-height: 90rpx;
+  border-radius: 45rpx;
+  font-size: 32rpx;
+  border: none;
+  margin-bottom: 20rpx;
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.action-btn.secondary {
+  background: white;
+  color: #667eea;
+  border: 2rpx solid #667eea;
+}
+
+.env-info {
+  text-align: center;
+  padding: 20rpx;
+  background: white;
+  border-radius: 12rpx;
+}
+
+.env-label {
+  display: block;
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.env-value {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  font-family: monospace;
+  word-break: break-all;
+}

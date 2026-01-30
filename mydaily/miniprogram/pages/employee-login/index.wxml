@@ -1,0 +1,110 @@
+<view class="container">
+  <!-- 首次绑定 -->
+  <view wx:if="{{action === 'bind'}}" class="bind-section">
+    <view class="header">
+      <text class="title">员工登录</text>
+      <text class="subtitle">首次登录需要验证身份</text>
+    </view>
+
+    <view class="form">
+      <view class="form-item">
+        <text class="label">姓名</text>
+        <input
+          class="input"
+          type="text"
+          placeholder="请输入您的姓名"
+          value="{{realName}}"
+          bindinput="onNameInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="label">密码</text>
+        <input
+          class="input"
+          type="password"
+          placeholder="请输入登录密码"
+          value="{{password}}"
+          bindinput="onPasswordInput"
+        />
+      </view>
+
+      <view class="form-item switch-item">
+        <text class="label">使用微信头像</text>
+        <switch
+          class="switch"
+          checked="{{useWechatAvatar}}"
+          bindchange="onWechatAvatarChange"
+          color="#D92121"
+        />
+      </view>
+
+      <view class="form-item switch-item dev-mode-item">
+        <text class="label">开发模式</text>
+        <switch
+          class="switch"
+          checked="{{devMode}}"
+          bindchange="onDevModeChange"
+          color="#D92121"
+        />
+      </view>
+
+      <button
+        class="submit-btn"
+        bindtap="handleBind"
+        loading="{{isLoading}}"
+        disabled="{{isLoading}}"
+      >
+        {{isLoading ? '验证中...' : (devMode ? '快速切换' : '验证身份')}}
+      </button>
+    </view>
+
+    <view class="tips">
+      <text class="tip-item">• 管理员密码：4321</text>
+      <text class="tip-item">• 员工密码：123456</text>
+      <text class="tip-item">• 可以随时解除绑定并切换其他员工</text>
+      <text class="tip-item warning">• 每个微信号同一时间只能绑定一个员工</text>
+      <text wx:if="{{devMode}}" class="tip-item dev-tip">• 🔧 开发模式已开启：可以直接切换员工身份</text>
+    </view>
+  </view>
+
+  <!-- 已绑定登录 -->
+  <view wx:if="{{action === 'login'}}" class="login-section">
+    <view class="header">
+      <text class="title">欢迎回来</text>
+      <text class="subtitle">{{boundName}} - {{boundPosition}}</text>
+    </view>
+
+    <view class="form">
+      <view class="form-item">
+        <text class="label">密码</text>
+        <input
+          class="input"
+          type="password"
+          placeholder="请输入密码验证身份"
+          value="{{password}}"
+          bindinput="onPasswordInput"
+          focus
+        />
+      </view>
+
+      <button
+        class="submit-btn"
+        bindtap="handleLogin"
+        loading="{{isLoading}}"
+        disabled="{{isLoading}}"
+      >
+        {{isLoading ? '登录中...' : '登录'}}
+      </button>
+
+      <button class="unbind-btn" bindtap="handleUnbind">
+        解除绑定
+      </button>
+    </view>
+
+    <view class="tips">
+      <text class="tip-item">• 请输入密码确认身份</text>
+      <text class="tip-item warning">• 解除绑定后需要重新验证</text>
+    </view>
+  </view>
+</view>

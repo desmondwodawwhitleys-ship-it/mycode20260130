@@ -1,0 +1,100 @@
+/* pages/report/detail.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 120rpx;
+}
+
+.header {
+  background-color: #1890ff;
+  color: white;
+  padding: 60rpx 30rpx 40rpx;
+  text-align: center;
+}
+
+.date {
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.weekday {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+.indicator-list {
+  margin-top: 30rpx;
+}
+
+.section-title {
+  padding: 30rpx 30rpx 20rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.indicator-item {
+  background-color: white;
+  padding: 30rpx;
+  margin-bottom: 2rpx;
+}
+
+.indicator-label {
+  margin-bottom: 20rpx;
+}
+
+.name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.target {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.indicator-input {
+  display: flex;
+  align-items: center;
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 16rpx 20rpx;
+}
+
+.indicator-input input {
+  flex: 1;
+  font-size: 32rpx;
+}
+
+.unit {
+  margin-left: 16rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 30rpx;
+  background-color: white;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.submit-btn {
+  background-color: #1890ff;
+  color: white;
+  border-radius: 8rpx;
+  font-size: 32rpx;
+}
+
+.edit-tip {
+  text-align: center;
+  padding: 40rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

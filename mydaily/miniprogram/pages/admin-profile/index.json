@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "个人中心",
+  "usingComponents": {
+    "admin-tab-bar": "/components/admin-tab-bar/index"
+  }
+}

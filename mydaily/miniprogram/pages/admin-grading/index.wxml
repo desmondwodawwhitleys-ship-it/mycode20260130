@@ -1,0 +1,162 @@
+<view class="container">
+  <!-- 管理者得分展示 -->
+  <view class="manager-score-card" wx:if="{{isManager}}">
+    <view class="score-header">
+      <text class="score-title">我的平均得分</text>
+      <text class="score-subtitle">（基于对员工的打分）</text>
+    </view>
+    <view class="score-display">
+      <text class="score-value big-number">{{managerAvgScore}}</text>
+      <text class="score-unit">分</text>
+    </view>
+  </view>
+
+  <!-- 日期选择 -->
+  <view class="date-selector">
+    <picker
+      mode="date"
+      value="{{selectedDate}}"
+      bindchange="onDateChange"
+      end="{{today}}"
+    >
+      <view class="date-picker">
+        <text class="date-label">选择打分日期：</text>
+        <text class="date-value">{{selectedDate}}</text>
+        <text class="date-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 员工列表 - 按岗位分组 -->
+  <view class="employee-list">
+    <!-- 客服经理 -->
+    <view class="position-group" wx:if="{{customerService.length > 0}}">
+      <view class="position-title">客服经理</view>
+      <view class="employee-item"
+            wx:for="{{customerService}}"
+            wx:key="_id"
+      >
+        <view class="employee-content" bindtap="goToGradeDetail" data-employee="{{item}}">
+          <view class="employee-info">
+            <view class="employee-name">{{item.realName}}</view>
+            <view class="employee-meta">{{item.position}}</view>
+          </view>
+          <view class="employee-scores">
+            <view class="score-item">
+              <text class="score-label">经营发展</text>
+              <text class="score-value">{{item.businessScore || '-'}}</text>
+            </view>
+            <view class="score-item main-score">
+              <text class="score-label">最终得分</text>
+              <text class="score-value">{{item.totalScore || '-'}}</text>
+            </view>
+          </view>
+          <text class="arrow">›</text>
+        </view>
+        <view class="debug-btn" bindtap="goToDebug" data-employee="{{item}}" catchtap="true">
+          <text>🔍</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 大堂经理 -->
+    <view class="position-group" wx:if="{{lobbyManager.length > 0}}">
+      <view class="position-title">大堂经理</view>
+      <view class="employee-item"
+            wx:for="{{lobbyManager}}"
+            wx:key="_id"
+      >
+        <view class="employee-content" bindtap="goToGradeDetail" data-employee="{{item}}">
+          <view class="employee-info">
+            <view class="employee-name">{{item.realName}}</view>
+            <view class="employee-meta">{{item.position}}</view>
+          </view>
+          <view class="employee-scores">
+            <view class="score-item">
+              <text class="score-label">经营发展</text>
+              <text class="score-value">{{item.businessScore || '-'}}</text>
+            </view>
+            <view class="score-item main-score">
+              <text class="score-label">最终得分</text>
+              <text class="score-value">{{item.totalScore || '-'}}</text>
+            </view>
+          </view>
+          <text class="arrow">›</text>
+        </view>
+        <view class="debug-btn" bindtap="goToDebug" data-employee="{{item}}" catchtap="true">
+          <text>🔍</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 个人客户经理 -->
+    <view class="position-group" wx:if="{{personalManager.length > 0}}">
+      <view class="position-title">个人客户经理</view>
+      <view class="employee-item"
+            wx:for="{{personalManager}}"
+            wx:key="_id"
+      >
+        <view class="employee-content" bindtap="goToGradeDetail" data-employee="{{item}}">
+          <view class="employee-info">
+            <view class="employee-name">{{item.realName}}</view>
+            <view class="employee-meta">{{item.position}}</view>
+          </view>
+          <view class="employee-scores">
+            <view class="score-item">
+              <text class="score-label">经营发展</text>
+              <text class="score-value">{{item.businessScore || '-'}}</text>
+            </view>
+            <view class="score-item main-score">
+              <text class="score-label">最终得分</text>
+              <text class="score-value">{{item.totalScore || '-'}}</text>
+            </view>
+          </view>
+          <text class="arrow">›</text>
+        </view>
+        <view class="debug-btn" bindtap="goToDebug" data-employee="{{item}}" catchtap="true">
+          <text>🔍</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 普惠客户经理 -->
+    <view class="position-group" wx:if="{{puhuiManager.length > 0}}">
+      <view class="position-title">普惠客户经理</view>
+      <view class="employee-item"
+            wx:for="{{puhuiManager}}"
+            wx:key="_id"
+      >
+        <view class="employee-content" bindtap="goToGradeDetail" data-employee="{{item}}">
+          <view class="employee-info">
+            <view class="employee-name">{{item.realName}}</view>
+            <view class="employee-meta">{{item.position}}</view>
+          </view>
+          <view class="employee-scores">
+            <view class="score-item">
+              <text class="score-label">经营发展</text>
+              <text class="score-value">{{item.businessScore || '-'}}</text>
+            </view>
+            <view class="score-item main-score">
+              <text class="score-label">最终得分</text>
+              <text class="score-value">{{item.totalScore || '-'}}</text>
+            </view>
+          </view>
+          <text class="arrow">›</text>
+        </view>
+        <view class="debug-btn" bindtap="goToDebug" data-employee="{{item}}" catchtap="true">
+          <text>🔍</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态提示 -->
+    <view class="empty-state" wx:if="{{customerService.length === 0 && lobbyManager.length === 0 && personalManager.length === 0 && puhuiManager.length === 0}}">
+      <view class="empty-icon">📋</view>
+      <text class="empty-text">暂无员工数据</text>
+      <text class="empty-hint">请先在数据库中初始化员工信息</text>
+    </view>
+  </view>
+
+  <!-- 底部导航 -->
+  <admin-tab-bar current="{{1}}"></admin-tab-bar>
+</view>

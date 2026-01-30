@@ -1,0 +1,150 @@
+/* 页面整体 - 极简设计 V3.1 */
+page {
+  background: var(--bg-secondary);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+}
+
+.container {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  padding-bottom: 40rpx;
+}
+
+.add-todo-card {
+  background: var(--bg-primary);
+  margin: 30rpx;
+  border-radius: var(--radius-md);
+  padding: 30rpx;
+  box-shadow: var(--shadow-sm);
+  border: 1rpx solid var(--border-color);
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: 20rpx;
+}
+
+.todo-input {
+  width: 100%;
+  min-height: 200rpx;
+  border: 2rpx solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 20rpx;
+  font-size: 30rpx;
+  background: var(--bg-secondary);
+  margin-bottom: 20rpx;
+}
+
+.input-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.char-count {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.add-btn {
+  width: 160rpx;
+  height: 70rpx;
+  background: var(--icbc-red);
+  color: white;
+  border-radius: 35rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.add-btn[disabled] {
+  background: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.todo-list {
+  background: var(--bg-primary);
+  margin: 30rpx;
+  border-radius: var(--radius-md);
+  padding: 30rpx;
+  box-shadow: var(--shadow-sm);
+  border: 1rpx solid var(--border-color);
+}
+
+.list-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: 20rpx;
+}
+
+.todo-item {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  padding: 25rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid var(--border-color);
+}
+
+.todo-content {
+  flex: 1;
+  margin-bottom: 20rpx;
+}
+
+.todo-text {
+  font-size: 30rpx;
+  color: var(--text-primary);
+  line-height: 1.6;
+  margin-bottom: 15rpx;
+}
+
+.todo-meta {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.todo-publisher {
+  font-size: 24rpx;
+  color: var(--icbc-red);
+  font-weight: var(--font-weight-medium);
+}
+
+.todo-time {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.todo-actions {
+  display: flex;
+  gap: 15rpx;
+}
+
+.action-btn {
+  padding: 12rpx 30rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.action-btn.edit {
+  background: rgba(217, 33, 33, 0.08);
+  color: var(--icbc-red);
+}
+
+.action-btn.delete {
+  background: rgba(217, 33, 33, 0.05);
+  color: var(--icbc-red);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 100rpx 0;
+  color: var(--text-secondary);
+  font-size: 28rpx;
+}

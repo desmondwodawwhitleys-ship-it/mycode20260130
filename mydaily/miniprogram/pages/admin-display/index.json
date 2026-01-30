@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "业绩展示",
+  "usingComponents": {
+    "admin-tab-bar": "/components/admin-tab-bar/index"
+  }
+}

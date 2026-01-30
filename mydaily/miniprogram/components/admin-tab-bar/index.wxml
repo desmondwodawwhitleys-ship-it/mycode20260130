@@ -1,0 +1,37 @@
+<view class="admin-tab-bar">
+  <view 
+    class="tab-item {{current === 0 ? 'active' : ''}}" 
+    bindtap="switchTab"
+    data-index="0"
+  >
+    <text class="tab-icon">{{current === 0 ? '🏠' : '🏠'}}</text>
+    <text class="tab-text">首页</text>
+  </view>
+  
+  <view 
+    class="tab-item {{current === 1 ? 'active' : ''}}" 
+    bindtap="switchTab"
+    data-index="1"
+  >
+    <text class="tab-icon">{{current === 1 ? '📝' : '📝'}}</text>
+    <text class="tab-text">打分</text>
+  </view>
+  
+  <view 
+    class="tab-item {{current === 2 ? 'active' : ''}}" 
+    bindtap="switchTab"
+    data-index="2"
+  >
+    <text class="tab-icon">{{current === 2 ? '📊' : '📊'}}</text>
+    <text class="tab-text">排名</text>
+  </view>
+  
+  <view 
+    class="tab-item {{current === 3 ? 'active' : ''}}" 
+    bindtap="switchTab"
+    data-index="3"
+  >
+    <text class="tab-icon">{{current === 3 ? '👤' : '👤'}}</text>
+    <text class="tab-text">我的</text>
+  </view>
+</view>

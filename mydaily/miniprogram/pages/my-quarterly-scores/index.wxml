@@ -1,0 +1,103 @@
+<view class="container">
+  <!-- 骨架屏 -->
+  <skeleton wx:if="{{skeletonShow}}"></skeleton>
+
+  <!-- 正常内容 -->
+  <view wx:if="{{!skeletonShow}}">
+    <!-- 用户信息卡片 -->
+    <view class="user-card">
+      <image class="user-avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="user-name">{{userInfo.realName || userInfo.name}}</text>
+        <text class="user-position">{{userInfo.position}}</text>
+      </view>
+      <view class="quarter-badge">
+        <text class="badge-text">本季度</text>
+      </view>
+    </view>
+
+    <!-- 季度统计 -->
+    <view class="summary-card">
+      <view class="summary-item">
+        <text class="summary-label">季度平均分</text>
+        <text class="summary-value {{quarterlyAvg >= 80 ? 'excellent' : (quarterlyAvg >= 60 ? 'good' : 'normal')}}">{{quarterlyAvg}}</text>
+        <text class="summary-unit">分</text>
+      </view>
+      <view class="divider"></view>
+      <view class="summary-item">
+        <text class="summary-label">最高周得分</text>
+        <text class="summary-value highest">{{maxWeeklyScore}}</text>
+        <text class="summary-unit">分</text>
+      </view>
+      <view class="divider"></view>
+      <view class="summary-item">
+        <text class="summary-label">最低周得分</text>
+        <text class="summary-value lowest">{{minWeeklyScore}}</text>
+        <text class="summary-unit">分</text>
+      </view>
+    </view>
+
+    <!-- 季度周数范围 -->
+    <view class="quarter-range">
+      <text class="range-text">本季度包含：第{{startWeek}}周 - 第{{endWeek}}周</text>
+    </view>
+
+    <!-- 每周得分列表 -->
+    <view class="weekly-scores">
+      <view class="section-title">
+        <text class="title-text">每周得分明细</text>
+      </view>
+
+      <view 
+        class="week-card {{item.isHighest ? 'highest' : ''}} {{item.isLowest ? 'lowest' : ''}}" 
+        wx:for="{{weeklyScores}}" 
+        wx:key="weekNumber"
+      >
+        <view class="week-header">
+          <text class="week-label">第{{item.weekNumber}}周</text>
+          <text class="week-date">{{item.dateRange}}</text>
+          <view class="week-badge" wx:if="{{item.isHighest}}">
+            <text class="badge-icon">🏆</text>
+          </view>
+          <view class="week-badge" wx:if="{{item.isLowest}}">
+            <text class="badge-icon">⚠️</text>
+          </view>
+        </view>
+
+        <view class="week-scores">
+          <view class="score-item">
+            <text class="score-label">运营</text>
+            <text class="score-number">{{item.operationScore || 0}}</text>
+          </view>
+          <view class="score-item">
+            <text class="score-label">业务</text>
+            <text class="score-number">{{item.businessScore || 0}}</text>
+          </view>
+          <view class="score-item">
+            <text class="score-label">管理</text>
+            <text class="score-number">{{item.managementScore || 0}}</text>
+          </view>
+          <view class="score-item total">
+            <text class="score-label">总分</text>
+            <text class="score-number total">{{item.totalScore || 0}}</text>
+          </view>
+        </view>
+
+        <view class="week-trend" wx:if="{{item.trend}}">
+          <text class="trend-icon {{item.trend > 0 ? 'up' : (item.trend < 0 ? 'down' : 'same')}}">
+            {{item.trend > 0 ? '📈' : (item.trend < 0 ? '📉' : '➡️')}}
+          </text>
+          <text class="trend-text">
+            较上周{{item.trend > 0 ? '提升' : (item.trend < 0 ? '下降' : '持平')}}分
+          </text>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{weeklyScores.length === 0}}">
+        <text class="empty-icon">📊</text>
+        <text class="empty-text">本季度暂无得分记录</text>
+      </view>
+    </view>
+  </view>
+</view>

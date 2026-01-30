@@ -1,0 +1,9 @@
+{
+  "name": "updateManagerRole",
+  "version": "1.0.0",
+  "description": "更新管理者的 role 值为 1",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

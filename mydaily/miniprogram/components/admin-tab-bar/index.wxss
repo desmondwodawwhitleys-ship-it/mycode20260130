@@ -1,0 +1,37 @@
+.admin-tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background: white;
+  display: flex;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+  z-index: 1000;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.tab-item.active {
+  color: #667eea;
+}
+
+.tab-icon {
+  font-size: 48rpx;
+  margin-bottom: 6rpx;
+}
+
+.tab-text {
+  font-size: 20rpx;
+}
+
+.tab-item.active .tab-text {
+  font-weight: bold;
+}

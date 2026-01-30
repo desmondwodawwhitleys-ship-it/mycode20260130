@@ -1,0 +1,272 @@
+<view class="container">
+  <view class="header">
+    <view class="employee-name">{{employeeInfo.name}}</view>
+    <view class="grade-date">{{currentDate}} 打分</view>
+  </view>
+
+  <!-- 运营服务 -->
+  <view class="section">
+    <view class="section-title">
+      <text>一、运营服务</text>
+      <text class="score">总分: {{operationScore}}/{{operationTotalScore}}</text>
+    </view>
+
+    <!-- 客服经理指标 -->
+    <block wx:if="{{employeeInfo.position === '客服经理'}}">
+      <view class="score-item">
+        <view class="item-header">
+          <text class="item-name">现金差错</text>
+          <text class="item-total">10分</text>
+        </view>
+        <slider 
+          class="score-slider"
+          min="0" 
+          max="10" 
+          value="{{operationScores.cashError}}"
+          bindchange="onSliderChange" 
+          data-field="cashError"
+          data-category="operation"
+          show-value
+        />
+      </view>
+
+      <view class="score-item">
+        <view class="item-header">
+          <text class="item-name">集中处理退回</text>
+          <text class="item-total">20分</text>
+        </view>
+        <slider 
+          class="score-slider"
+          min="0" 
+          max="20" 
+          value="{{operationScores.centralReturn}}"
+          bindchange="onSliderChange" 
+          data-field="centralReturn"
+          data-category="operation"
+          show-value
+        />
+      </view>
+
+      <view class="score-item">
+        <view class="item-header">
+          <text class="item-name">远程授权拒绝</text>
+          <text class="item-total">20分</text>
+        </view>
+        <slider 
+          class="score-slider"
+          min="0" 
+          max="20" 
+          value="{{operationScores.remoteAuth}}"
+          bindchange="onSliderChange" 
+          data-field="remoteAuth"
+          data-category="operation"
+          show-value
+        />
+      </view>
+    </block>
+
+    <!-- 大堂经理指标 -->
+    <block wx:elif="{{employeeInfo.position === '大堂经理'}}">
+      <view class="score-item">
+        <view class="item-header">
+          <text class="item-name">预约取号率</text>
+          <text class="item-total">15分</text>
+        </view>
+        <slider 
+          class="score-slider"
+          min="0" 
+          max="15" 
+          value="{{operationScores.appointmentRate}}"
+          bindchange="onSliderChange" 
+          data-field="appointmentRate"
+          data-category="operation"
+          show-value
+        />
+      </view>
+
+      <view class="score-item">
+        <view class="item-header">
+          <text class="item-name">智能迁移率</text>
+          <text class="item-total">15分</text>
+        </view>
+        <slider 
+          class="score-slider"
+          min="0" 
+          max="15" 
+          value="{{operationScores.migrationRate}}"
+          bindchange="onSliderChange" 
+          data-field="migrationRate"
+          data-category="operation"
+          show-value
+        />
+      </view>
+
+      <view class="score-item">
+        <view class="item-header">
+          <text class="item-name">到店触客平台</text>
+          <text class="item-total">10分</text>
+        </view>
+        <slider 
+          class="score-slider"
+          min="0" 
+          max="10" 
+          value="{{operationScores.platformTouch}}"
+          bindchange="onSliderChange" 
+          data-field="platformTouch"
+          data-category="operation"
+          show-value
+        />
+      </view>
+    </block>
+
+    <!-- 个人客户经理/普惠客户经理指标 -->
+    <block wx:else>
+      <view class="score-item">
+        <view class="item-header">
+          <text class="item-name">客户新增</text>
+          <text class="item-total">10分</text>
+        </view>
+        <slider 
+          class="score-slider"
+          min="0" 
+          max="10" 
+          value="{{operationScores.newCustomer}}"
+          bindchange="onSliderChange" 
+          data-field="newCustomer"
+          data-category="operation"
+          show-value
+        />
+      </view>
+
+      <view class="score-item">
+        <view class="item-header">
+          <text class="item-name">客户拜访</text>
+          <text class="item-total">10分</text>
+        </view>
+        <slider 
+          class="score-slider"
+          min="0" 
+          max="10" 
+          value="{{operationScores.customerVisit}}"
+          bindchange="onSliderChange" 
+          data-field="customerVisit"
+          data-category="operation"
+          show-value
+        />
+      </view>
+
+      <view class="score-item">
+        <view class="item-header">
+          <text class="item-name">客户投诉</text>
+          <text class="item-total">10分</text>
+        </view>
+        <slider 
+          class="score-slider"
+          min="0" 
+          max="10" 
+          value="{{operationScores.customerComplaint}}"
+          bindchange="onSliderChange" 
+          data-field="customerComplaint"
+          data-category="operation"
+          show-value
+        />
+      </view>
+    </block>
+  </view>
+
+  <!-- 经营发展 -->
+  <view class="section">
+    <view class="section-title">
+      <text>二、经营发展</text>
+      <text class="score">得分: {{businessScore}}</text>
+    </view>
+    <view class="score-item">
+      <view class="item-header">
+        <text class="item-name">得分</text>
+      </view>
+      <input 
+        class="score-input"
+        type="digit"
+        placeholder="请输入得分"
+        value="{{businessScore}}"
+        bindinput="onBusinessScoreInput"
+      />
+    </view>
+  </view>
+
+  <!-- 内部管理 -->
+  <view class="section">
+    <view class="section-title">
+      <text>三、内部管理</text>
+      <text class="score">总分: {{managementScore}}/20</text>
+    </view>
+
+    <view class="score-item">
+      <view class="item-header">
+        <text class="item-name">考勤</text>
+        <text class="item-total">5分</text>
+      </view>
+      <slider 
+        class="score-slider"
+        min="0" 
+        max="5" 
+        value="{{managementScores.attendance}}"
+        bindchange="onSliderChange" 
+        data-field="attendance"
+        data-category="management"
+        show-value
+      />
+    </view>
+
+    <view class="score-item">
+      <view class="item-header">
+        <text class="item-name">卫生</text>
+        <text class="item-total">5分</text>
+      </view>
+      <slider 
+        class="score-slider"
+        min="0" 
+        max="5" 
+        value="{{managementScores.hygiene}}"
+        bindchange="onSliderChange" 
+        data-field="hygiene"
+        data-category="management"
+        show-value
+      />
+    </view>
+
+    <view class="score-item">
+      <view class="item-header">
+        <text class="item-name">重点活动</text>
+        <text class="item-total">10分</text>
+      </view>
+      <slider 
+        class="score-slider"
+        min="0" 
+        max="10" 
+        value="{{managementScores.activity}}"
+        bindchange="onSliderChange" 
+        data-field="activity"
+        data-category="management"
+        show-value
+      />
+    </view>
+  </view>
+
+  <!-- 最终得分 -->
+  <view class="final-score">
+    <view class="final-title">当周累计得分</view>
+    <input
+      class="total-score-input"
+      type="digit"
+      placeholder="请输入当周累计得分"
+      value="{{totalScore}}"
+      bindinput="onTotalScoreInput"
+    />
+    <view class="final-hint">
+      <text>当天得分 = 当周最新得分</text>
+    </view>
+  </view>
+
+  <button class="save-btn" bindtap="handleSave">保存打分</button>
+</view>

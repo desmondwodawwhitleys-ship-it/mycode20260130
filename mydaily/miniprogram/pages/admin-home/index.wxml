@@ -1,0 +1,226 @@
+<view class="container">
+  <!-- 个人信息 -->
+  <view class="profile-card">
+    <view class="profile-header">
+      <view class="avatar">
+        <text>{{userInfo.realName ? userInfo.realName[0] : '管'}}</text>
+      </view>
+      <view class="profile-info">
+        <view class="name">{{userInfo.realName || '管理员'}}</view>
+        <view class="position">{{userInfo.position || '管理岗'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="section">
+    <view class="quick-actions">
+      <view class="action-card" bindtap="goToProductConfig">
+        <view class="action-icon">📦</view>
+        <text class="action-text">产品库</text>
+      </view>
+      <view class="action-card" bindtap="goToTaskConfig">
+        <view class="action-icon">📋</view>
+        <text class="action-text">任务配置</text>
+      </view>
+      <view class="action-card" bindtap="goToPersonConfig">
+        <view class="action-icon">👥</view>
+        <text class="action-text">人员配置</text>
+      </view>
+      <view class="action-card" bindtap="goToPerformanceDisplay">
+        <view class="action-icon">📊</view>
+        <text class="action-text">业绩展示</text>
+      </view>
+      <view class="action-card" bindtap="goToProductProgress">
+        <view class="action-icon">📈</view>
+        <text class="action-text">产品进度</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 待办事项 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="title-icon">📌</text>
+        <text>待办事项</text>
+      </view>
+      <view class="more-link" bindtap="goToTodo">
+        <text>管理</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <view class="todo-list" wx:if="{{todoList.length > 0}}">
+      <view class="todo-item" wx:for="{{todoList}}" wx:key="_id">
+        <view class="todo-content">
+          <text class="todo-text">{{item.content}}</text>
+        </view>
+        <view class="todo-meta">
+          <text class="todo-publisher">{{item.publisher}}</text>
+          <text class="todo-time">{{item.publishTime}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <text>暂无待办事项</text>
+    </view>
+  </view>
+
+  <!-- 当天未填报明细 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="title-icon">📋</text>
+        <text>当天未填报</text>
+      </view>
+      <text class="count">{{unreportedList.length}}人</text>
+    </view>
+
+    <view class="unreported-list" wx:if="{{unreportedList.length > 0}}">
+      <view class="unreported-item {{item._id.indexOf('emp_') === 0 ? 'not-logged-in' : ''}}"
+            wx:for="{{unreportedList}}"
+            wx:key="_id"
+            bindtap="remindEmployee"
+            data-employee="{{item}}">
+        <view class="employee-info">
+          <view class="name">{{item.realName}}</view>
+          <view class="position">{{item.position}}</view>
+        </view>
+        <text class="status">{{item._id.indexOf('emp_') === 0 ? '未登录' : '未填报'}}</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <text>✓ 全员已完成填报</text>
+    </view>
+  </view>
+
+  <!-- 日历卡片 -->
+  <view class="section calendar-card">
+    <view class="calendar-header">
+      <view class="month-nav" bindtap="changeMonth" data-direction="prev">
+        <text class="nav-icon">◀</text>
+      </view>
+      <text class="month-title">{{currentMonth}}</text>
+      <view class="month-nav" bindtap="changeMonth" data-direction="next">
+        <text class="nav-icon">▶</text>
+      </view>
+    </view>
+
+    <!-- 星期头部 -->
+    <view class="week-header">
+      <text class="weekday" wx:for="{{['日', '一', '二', '三', '四', '五', '六']}}" wx:key="*this">{{item}}</text>
+    </view>
+
+    <!-- 日期网格 -->
+    <view class="calendar-grid">
+      <view
+        class="day-cell {{item.isToday ? 'today' : ''}} {{item.hasPlan ? 'has-plan' : ''}} {{item.isCurrentMonth ? '' : 'other-month'}} {{selectedDate === item.dateStr ? 'selected' : ''}}"
+        wx:for="{{monthDays}}"
+        wx:key="dateStr"
+        bindtap="selectDate"
+        data-date="{{item.dateStr}}"
+        wx:if="{{item}}"
+      >
+        <text class="day-number">{{item.day}}</text>
+        <view class="plan-dot" wx:if="{{item.hasPlan}}"></view>
+      </view>
+    </view>
+
+    <!-- 当日计划 -->
+    <view class="day-plan-section" wx:if="{{selectedDate}}">
+      <view class="plan-header">
+        <text class="plan-title">{{selectedDateTitle}}</text>
+        <view class="add-btn" bindtap="addPlan">
+          <text>+</text>
+        </view>
+      </view>
+
+      <view class="plan-list">
+        <view
+          class="plan-card {{item.completed ? 'completed' : ''}}"
+          wx:for="{{selectedDatePlans}}"
+          wx:key="id"
+          bindtap="editPlan"
+          data-plan="{{item}}"
+        >
+          <view class="plan-left" bindtap="togglePlanStatus" data-id="{{item.id}}" catchtap="true">
+            <view class="checkbox {{item.completed ? 'checked' : ''}}">
+              <text wx:if="{{item.completed}}">✓</text>
+            </view>
+          </view>
+          <view class="plan-right">
+            <text class="plan-text">{{item.title}}</text>
+            <text class="plan-time">{{item.startTime}}-{{item.endTime}}</text>
+          </view>
+        </view>
+
+        <view class="empty-plan" wx:if="{{selectedDatePlans.length === 0}}">
+          <text class="empty-text">暂无计划</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加/编辑计划弹窗 -->
+  <view class="modal-overlay" wx:if="{{showModal}}" bindtap="closeModal">
+    <view class="modal" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">{{isEditMode ? '编辑计划' : '添加计划'}}</text>
+        <view class="modal-close" bindtap="closeModal">×</view>
+      </view>
+
+      <view class="modal-body">
+        <view class="form-group">
+          <text class="form-label">计划内容</text>
+          <textarea
+            class="form-textarea"
+            placeholder="请输入计划内容"
+            value="{{planForm.title}}"
+            bindinput="onPlanTitleInput"
+            maxlength="100"
+            auto-height
+          ></textarea>
+        </view>
+
+        <view class="form-row">
+          <view class="form-group half">
+            <text class="form-label">开始时间</text>
+            <picker
+              mode="multiSelector"
+              range="{{[hours, minutes]}}"
+              value="{{planForm.startPickerValue}}"
+              bindchange="onStartTimeChange"
+              bindcolumnchange="onStartTimeColumnChange"
+            >
+              <view class="time-display">{{planForm.startTime}}</view>
+            </picker>
+          </view>
+          <text class="time-separator">-</text>
+          <view class="form-group half">
+            <text class="form-label">结束时间</text>
+            <picker
+              mode="multiSelector"
+              range="{{[hours, minutes]}}"
+              value="{{planForm.endPickerValue}}"
+              bindchange="onEndTimeChange"
+              bindcolumnchange="onEndTimeColumnChange"
+            >
+              <view class="time-display">{{planForm.endTime}}</view>
+            </picker>
+          </view>
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <view class="btn btn-cancel" bindtap="closeModal">取消</view>
+        <view class="btn btn-confirm" bindtap="savePlan">保存</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部导航 -->
+  <admin-tab-bar current="{{0}}" bind:tabchange="onTabChange"></admin-tab-bar>
+</view>
